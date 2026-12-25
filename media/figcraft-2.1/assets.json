@@ -1,0 +1,15 @@
+{
+  "transformer": "../../showcase/transformer-explainer/preview.png",
+  "sketch": "../../showcase/transformer-explainer/attention_sketchnote.png",
+  "slam": "../../showcase/3dgs-slam-pipeline/preview.png",
+  "risk": "../../showcase/sci-risk-pipeline/preview.png",
+  "stats": "../../showcase/ablation-and-stats/preview.png",
+  "gray": "../../showcase/ablation-and-stats/variant_grayscale.png",
+  "evaluation": "../../showcase/model-evaluation/preview.png",
+  "deck": "../../showcase/slide-deck-preview/preview.png",
+  "pastel": "../../showcase/multi-agent-workspace/preview.png",
+  "academic": "../../showcase/multi-agent-workspace/variant_academic.png",
+  "tech": "../../showcase/multi-agent-workspace/variant_tech.png",
+  "ecg": "../../showcase/legacy/before_after_ecg.png",
+  "overview": "../../showcase/figcraft-overview/preview.png"
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1" />
+  <title>FigCraft 2.1 · 从论文到矢量图</title>
+  <link rel="stylesheet" href="./css/film.css" />
+</head>
+<body>
+  <div id="film-root">
+    <div id="stage-bg"></div>
+    <div id="stage-grid"></div>
+    <div id="opacity-layer" style="position:absolute; inset:0; z-index:10;">
+      <div id="motion-layer" style="position:absolute; inset:0; transform-origin:960px 540px;">
+        <canvas id="scene-canvas" width="1920" height="1080"></canvas>
+        <svg id="scene-svg" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+        <div id="scene-dom"></div>
+      </div>
+    </div>
+    <div id="preview-hud"></div>
+  </div>
+  <script type="module" src="./js/engine.js"></script>
+</body>
+</html>

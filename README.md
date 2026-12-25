@@ -19,6 +19,14 @@
 FigCraft 把整套科研出图流程收拢为**唯一一个自包含技能 `figcraft`**。装好后直接用自然语言把论文、数据表或参考截图发给 AI，它会自动选路线并写出可编辑图源，再导出矢量 PDF 和高清 PNG，最后对照渲染图逐项把关。
 
 <p align="center">
+  <img src="media/preview/figcraft-2.1.gif" alt="FigCraft 2.1 宣传片精选动态预览（9 秒纯矢量真实案例演示）" width="100%">
+</p>
+
+<p align="center">
+  <sub><b>FigCraft 2.1 动态演示（36 秒 1080p 宣传片精选片段 · 全部画面直接挂载仓库真实样图）</b> · <a href="media/figcraft-2.1/README.md">宣传片确定性源码与复现说明</a> · <a href="media/preview/figcraft-2.1-poster.png">1080p 首帧海报</a></sub>
+</p>
+
+<p align="center">
   <img src="showcase/transformer-explainer/preview.png" alt="FigCraft 2.1 纯矢量论文机制图解（Transformer Editorial Mechanism Explainer）" width="100%">
 </p>
 
@@ -253,6 +261,7 @@ figcraft-skills/
 │   └── examples/specs/       # 20 类统计模板与 5 份架构/机制图解示例 JSON
 ├── prompts/                  # 零安装复制即用提示词（中英文）
 ├── showcase/                 # 8 组全流程可复现样图（项目总览、3DGS-SLAM、机制图解、统计与 16:9 幻灯片）及历史案例
+├── media/                    # 36 秒 1080p 宣传片确定性源码（直连 showcase 实拍素材）与 9 秒精选预览 GIF
 ├── docs/                     # 安装指南、v2 迁移说明与验收矩阵
 └── tools/                    # 单技能分发校验与全仓断链检查
 ```

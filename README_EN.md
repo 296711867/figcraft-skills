@@ -19,6 +19,14 @@ AI-generated paper figures usually fail in predictable ways: web-card styling th
 FigCraft packages the full scientific figure workflow into **one self-contained agent skill (`figcraft`)**. Share your paper draft, CSV table, codebase, or reference screenshot in plain language; FigCraft selects the right pipeline, writes editable vector source, exports print-ready PDF/PNG, and gates delivery with static linting and visual verification.
 
 <p align="center">
+  <img src="media/preview/figcraft-2.1.gif" alt="FigCraft 2.1 Launch Film 9-second highlight preview" width="100%">
+</p>
+
+<p align="center">
+  <sub><b>FigCraft 2.1 Launch Film Highlight (9 s preview of the 36 s 1080p film built directly from real showcase figures)</b> · <a href="media/figcraft-2.1/README.md">Deterministic Film Source & Reproduction</a> · <a href="media/preview/figcraft-2.1-poster.png">1080p Poster</a></sub>
+</p>
+
+<p align="center">
   <img src="showcase/transformer-explainer/preview.png" alt="FigCraft 2.1 Pure-Vector Transformer Editorial Mechanism Explainer" width="100%">
 </p>
 

@@ -1,0 +1,20 @@
+{
+  "schema": "figcraft/MotionVectorLedger@1",
+  "film": "figcraft-2.1",
+  "fps": 30,
+  "current": "LEFT",
+  "travelPx": 230,
+  "seams": [
+    { "id": "seam01", "cutFrame": 105, "timeSec": 3.5,  "from": "hero",     "to": "softmax",  "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "attention-matrix" },
+    { "id": "seam02", "cutFrame": 195, "timeSec": 6.5,  "from": "softmax",  "to": "slam",     "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "math-frame" },
+    { "id": "seam03", "cutFrame": 270, "timeSec": 9.0,  "from": "slam",     "to": "risk",     "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "micro-glyphs" },
+    { "id": "seam04", "cutFrame": 345, "timeSec": 11.5, "from": "risk",     "to": "print",    "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "plot-frame" },
+    { "id": "seam05", "cutFrame": 465, "timeSec": 15.5, "from": "print",    "to": "data",     "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "four-panel-grid" },
+    { "id": "seam06", "cutFrame": 540, "timeSec": 18.0, "from": "data",     "to": "deck",     "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "confusion-matrix-anchor" },
+    { "id": "seam07", "cutFrame": 615, "timeSec": 20.5, "from": "deck",     "to": "skins",    "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "figure-frame" },
+    { "id": "seam08", "cutFrame": 705, "timeSec": 23.5, "from": "skins",    "to": "replica",  "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "arch-node" },
+    { "id": "seam09", "cutFrame": 795, "timeSec": 26.5, "from": "replica",  "to": "overview", "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "vector-connectors" },
+    { "id": "seam10", "cutFrame": 885, "timeSec": 29.5, "from": "overview", "to": "payoff",   "technique": "inverse-zoom",  "axis": "Z", "exitDir": "PULL_NEG", "entryDir": "PULL_NEG", "exitScale": [1.0, 0.8], "entryScale": [1.25, 1.0], "exitFrames": 6, "entryFrames": 15, "peakBlurPx": 10, "carrier": "single-skill-core" },
+    { "id": "seam11", "cutFrame": 960, "timeSec": 32.0, "from": "payoff",   "to": "install",  "technique": "cut-the-curve", "axis": "X", "exitDir": "LEFT", "entryDir": "LEFT", "exitFrames": 9, "entryFrames": 9, "carrier": "figcraft-wordmark" }
+  ]
+}
