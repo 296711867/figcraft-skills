@@ -30,8 +30,8 @@ def main() -> int:
         ("PIL", "Image inspection, tiling check & gallery", True),
         ("cairosvg", "One-command pure-vector SVG -> PDF/PNG", False),
         ("scipy", "Fast connected components in probe_geometry (optional)", False),
-        ("pymupdf", "PDF page rendering check (optional)", False),
-        ("pptx", "Editable PowerPoint export (optional)", False),
+        ("pymupdf", "PDF inspection & vector-preserving deck PDF merge (optional)", False),
+        ("pptx", "16:9 PPTX deck assembly via merge_deck.py (optional)", False),
     ]
     missing_core = 0
     for mod, desc, required in deps:

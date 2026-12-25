@@ -11,6 +11,10 @@ FigCraft 2.0 is released under the MIT License (`LICENSE`).
 2. **academic-figure-skills** — Azhi-ss (MIT License, preserved at `assets/licenses/academic-figure-skills-MIT.txt`).
    - Inspired FigCraft's SHA-256-bound RenderAudit v2 ledger discipline and structured figure specification workflow.
 
+3. **paper-craft-skills** — zsyggg (`https://github.com/zsyggg/paper-craft-skills`, MIT License declared in upstream README).
+   - Inspired FigCraft 2.1's Editorial Mechanism Explainer visual grammar (`paper-figure` / `sketchnote`), 1–10 figure paper-storytelling planning workflow, 4 slide director styles, `source-visuals` real-asset mounting patterns, and `Keep / Change / Avoid` revision discipline.
+   - All pure-vector mechanism glyphs (`scripts/core/glyphs.py`), `explainer_kit.py`, and the safe aspect-preserving vector-aware `merge_deck.py` were cleanly implemented from scratch under MIT; no upstream raster examples or third-party skills are bundled.
+
 ## Community
 
 This open-source project acknowledges and appreciates the [LINUX DO](https://linux.do/) community.

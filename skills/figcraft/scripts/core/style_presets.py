@@ -71,6 +71,126 @@ MORANDI_STAGES: dict[str, dict[str, str]] = {
 STAGE_ORDER = ("sand", "blue", "sage", "amber", "rose", "lavender")
 
 # ---------------------------------------------------------------------------
+# Editorial Mechanism Explainer Semantic Palettes (NOT a system-arch skin;
+# kept separate from _RAW_PRESETS so style_names() remains the 5 arch skins)
+# ---------------------------------------------------------------------------
+EXPLAINER_COLORS: dict[str, dict[str, Any]] = {
+    "editorial": {
+        "canvas": "#FFFFFF",
+        "ink": "#192230",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "frame_bg": "#FAFBFC",
+        "frame_border": "#B8C4D4",
+        "encoder": {
+            "primary": "#315E9B",
+            "soft": "#EFF4FC",
+            "border": "#6F95C4",
+            "mid": "#B6CEE8",
+            "deep": "#1D3E6E",
+            "shades": ["#F6F9FD", "#DCE8F7", "#A9C6E8", "#6593C9", "#315E9B"],
+        },
+        "decoder": {
+            "primary": "#76519B",
+            "soft": "#F5F0FA",
+            "border": "#9D7EC0",
+            "mid": "#D2C1E6",
+            "deep": "#4E3070",
+            "shades": ["#FAF8FD", "#E6DCF4", "#C1A7E2", "#9672C4", "#76519B"],
+        },
+        "cross": {
+            "primary": "#C86B19",
+            "soft": "#FFF3E5",
+            "border": "#DE944D",
+            "mid": "#F7D1A6",
+            "deep": "#8A450A",
+            "shades": ["#FFFBF5", "#FDE7CC", "#F7C48B", "#E49547", "#C86B19"],
+        },
+        "io": {
+            "primary": "#467652",
+            "soft": "#EDF5E9",
+            "border": "#7DA885",
+            "mid": "#BBD8BE",
+            "deep": "#2A5235",
+        },
+        "norm": {
+            "primary": "#B79843",
+            "soft": "#FFF5CC",
+            "border": "#CFAF57",
+            "deep": "#5E4810",
+        },
+        "neutral": {
+            "fill": "#ECEFF4",
+            "border": "#7C8A9E",
+            "ink": "#334155",
+            "mask": "#EEF1F5",
+            "mask_stroke": "#CBD5E1",
+        },
+    },
+    "sketchnote": {
+        "canvas": "#FFF9EE",
+        "ink": "#1F2937",
+        "muted": "#57534E",
+        "line": "#D6CFC2",
+        "frame_bg": "#FFFDF7",
+        "frame_border": "#C5BAA8",
+        "encoder": {
+            "primary": "#2C5F8A",
+            "soft": "#EEF5FB",
+            "border": "#5D8BB2",
+            "mid": "#B8D2E8",
+            "deep": "#1C4364",
+            "shades": ["#FFFDF7", "#DCEAF6", "#A4C6E3", "#5F93C2", "#2C5F8A"],
+        },
+        "decoder": {
+            "primary": "#6F4E8F",
+            "soft": "#F6F1FA",
+            "border": "#9A7CB8",
+            "mid": "#D4C4E5",
+            "deep": "#4B3066",
+            "shades": ["#FFFDF7", "#E8DEF4", "#C3ACE0", "#9574BF", "#6F4E8F"],
+        },
+        "cross": {
+            "primary": "#C85A42",
+            "soft": "#FDF0EC",
+            "border": "#DD8874",
+            "mid": "#F2C0B3",
+            "deep": "#8F3622",
+            "shades": ["#FFFDF7", "#FBE4DC", "#F2B9A8", "#DF846B", "#C85A42"],
+        },
+        "io": {
+            "primary": "#526B46",
+            "soft": "#F1F5EC",
+            "border": "#839C77",
+            "mid": "#C2D3B9",
+            "deep": "#364B2C",
+        },
+        "norm": {
+            "primary": "#B58E2B",
+            "soft": "#FDF3C7",
+            "border": "#D4B354",
+            "deep": "#5E470D",
+        },
+        "neutral": {
+            "fill": "#F3EFE4",
+            "border": "#8C8476",
+            "ink": "#3F3A32",
+            "mask": "#EFEAE0",
+            "mask_stroke": "#D0C8B8",
+        },
+    },
+}
+
+DEFAULT_EXPLAINER_THEME = "editorial"
+
+
+def get_explainer_palette(theme: str | None = None) -> dict[str, Any]:
+    key = (theme or DEFAULT_EXPLAINER_THEME).strip().lower()
+    if key not in EXPLAINER_COLORS:
+        raise KeyError(f"Unknown explainer theme {key!r}; available: {list(EXPLAINER_COLORS)}")
+    return deepcopy(EXPLAINER_COLORS[key])
+
+# ---------------------------------------------------------------------------
 # Required token contract for architecture skins
 # ---------------------------------------------------------------------------
 REQUIRED_KEYS = [

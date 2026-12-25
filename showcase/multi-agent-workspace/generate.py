@@ -21,7 +21,7 @@ def main() -> int:
     spec_src = REPO / "skills" / "figcraft" / "examples" / "specs" / "multi-agent.json"
     spec = json.loads(spec_src.read_text(encoding="utf-8"))
     spec_out = HERE / "spec.json"
-    spec_out.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    spec_out.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     # Render pastel (flagship preview) + academic & tech variants from the exact same spec!
     all_ok = True
@@ -46,7 +46,7 @@ def main() -> int:
             all_ok = False
 
     rec = audit_figure.init_audit(spec_out, HERE / "preview.png", revision="r0", clean_metadata=True)
-    (HERE / "audit.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (HERE / "audit.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return 0 if all_ok else 1
 
 

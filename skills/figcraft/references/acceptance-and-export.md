@@ -15,7 +15,7 @@ python scripts/export_and_lint.py \
 ```
 
 脚本一次完成：
-- **12 项静态检查（`SVG001` 到 `SVG012`）**：有效 XML 与 `viewBox`、重复或断链 ID、CairoSVG 居中 `<tspan>` 错位坑、字体与原始 LaTeX 泄漏（`_{` / `^{` / `\alpha`）、外链字体或网络图片、元素越出画布边界、嵌入栅格 `<image>` 识别、CairoSVG 不兼容 `<filter>` 与 `<foreignObject>`，以及按 `--width-mm` 换算后的最小印刷字号检查（低于 5.0 pt 告警）。
+- **12 项静态检查（`SVG001` 到 `SVG012`）**：有效 XML 与 `viewBox`、重复或断链 ID、CairoSVG 居中 `<tspan>` 错位坑、字体与原始 LaTeX 泄漏（`_{` / `^{` / `\alpha`）、外链字体或网络图片、元素越出画布边界、嵌入栅格 `<image>` 识别、CairoSVG 不兼容 `<filter>` 与 `<foreignObject>`，以及按 `--width-mm` 换算后的最小印刷字号检查（默认低于 6.0 pt 告警；加 `--strict-font-floor` 后任何可见文字低于 6.0 pt 直接报错）。
 - **高清导出**：优先通过 `cairosvg` 输出矢量 `.pdf` 与 `.png`（传 `--scale 2.5` 生成清晰预览，正式投稿可传 `--width-mm 180 --dpi 600` 计算精确像素宽）。
 
 ### 浏览器兜底导出与防平铺检查

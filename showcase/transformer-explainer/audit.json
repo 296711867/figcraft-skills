@@ -1,0 +1,79 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "explainer",
+  "revision": "r2",
+  "image_file": "preview.png",
+  "image_sha256": "65e5e72951ccd30abc7bfa0e7e0103d9b833589bd2cc02a75dab0a2bf8804d0f",
+  "spec_file": "spec.json",
+  "spec_sha256": "8721882509c5021a0394d578a0a74c8fdfaa9430e1cfc20afc6a8c31d8d7222c",
+  "visual_inspector": "Antigravity (pixel-verified r2 preview.png + figure.pdf pymupdf check)",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "Observed all 25 port-qualified edges terminating cleanly on component borders/ports: Encoder LayerNorm 2 exits bottom into Encoder memory left (e10); target embedding enters target (+) left (e11); Encoder/Decoder residual skips merge at 5 inline (+) circles before LayerNorm; Encoder memory feeds orange K/V bus directly into Cross-attention K/V bottoms; Decoder LayerNorm 1 feeds purple Q elbow directly into Cross-attention Q bottom; Decoder top LayerNorm exits straight into Linear + Softmax."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "Observed unbroken EN->FR seq2seq flow with exact dimension parity: 6 source tokens ('I see the cat right now') -> 6x6 Self-attention -> Encoder memory; 4 shifted target prefix tokens ('<bos> je vois le') -> 4x4 strict lower-triangular Masked self-attention -> 4x6 Cross-attention -> Feed-forward -> Linear + Softmax predicting 'chat 0.62' after 'le'."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "Verified zero overlapping labels, zero crossed text, zero tofu glyphs, zero spelling errors ('Recurrence' spelled accurately), pure-vector 180 mm PDF with 0 embedded raster images and strict min_print_font_pt=6.09 pt."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "3s: Encoder -> Memory -> Decoder -> Output columns clearly separated by semantic colors; 10s: inline arrow legend decodes blue Self-attention vs orange Cross-attention and lower-triangular causal mask is unmistakable; 30s: exact 6-token EN -> 4-token FR running example and bottom RNN vs Transformer comparison strip explain parallel attention cleanly."
+    }
+  },
+  "nodes": [
+    { "id": "source_tokens", "status": "pass", "evidence": "Observed crisp 2x3 EN token pills ('I see the' / 'cat right now') under bold header." },
+    { "id": "source_embedding", "status": "pass", "evidence": "Observed green rounded 'Token embedding' box centered below source tokens." },
+    { "id": "source_pos_enc", "status": "pass", "evidence": "Observed lavender 'Positional encoding' card with multi-frequency sine waves on left." },
+    { "id": "source_pos_add", "status": "pass", "evidence": "Observed clean vector '+' junction combining Token embedding and Positional encoding into blue input embeddings." },
+    { "id": "enc_self_attn", "status": "pass", "evidence": "Observed blue Self-attention block with 6x6 heatmap matching 6 source tokens and Q/K/V projection blocks." },
+    { "id": "enc_self_norm", "status": "pass", "evidence": "Observed inline (+) residual merge feeding pale-yellow LayerNorm below Self-attention." },
+    { "id": "enc_ffn", "status": "pass", "evidence": "Observed blue Feed-forward (position-wise MLP) block with 3-4-3 vector MLP graph." },
+    { "id": "enc_ffn_norm", "status": "pass", "evidence": "Observed second inline (+) residual merge feeding pale-yellow LayerNorm at Encoder bottom." },
+    { "id": "encoder_memory", "status": "pass", "evidence": "Observed central vertical stacked blue memory vectors with vector ellipsis dots under 'Encoder memory (K, V states)'." },
+    { "id": "target_prefix", "status": "pass", "evidence": "Observed lavender 2x2 '<bos> je / vois le' pill box feeding purple embedded strip beneath Decoder." },
+    { "id": "target_pos_enc", "status": "pass", "evidence": "Observed lavender 'Positional encoding' card with sine waves right of target (+) junction." },
+    { "id": "target_pos_add", "status": "pass", "evidence": "Observed target (+) junction aligned directly under Decoder centerline." },
+    { "id": "dec_masked_attn", "status": "pass", "evidence": "Observed purple Masked self-attention with 4x4 strict lower-triangular causal heatmap matching 4 target prefix tokens." },
+    { "id": "dec_masked_norm", "status": "pass", "evidence": "Observed inline (+) and pale-yellow LayerNorm directly above Masked self-attention." },
+    { "id": "dec_cross_attn", "status": "pass", "evidence": "Observed orange Cross-attention with K/V blocks on left, 4x6 heatmap center matching (4 target, 6 source), and purple Q block on right." },
+    { "id": "dec_cross_norm", "status": "pass", "evidence": "Observed inline (+) and pale-yellow LayerNorm above Cross-attention." },
+    { "id": "dec_ffn", "status": "pass", "evidence": "Observed purple Feed-forward (position-wise MLP) with 3-4-3 MLP graph cleanly separated from text." },
+    { "id": "dec_ffn_norm", "status": "pass", "evidence": "Observed top inline (+) and pale-yellow LayerNorm exiting horizontally to Linear + Softmax." },
+    { "id": "linear_softmax", "status": "pass", "evidence": "Observed green 'Linear + Softmax' box at top-right receiving horizontal arrow from Decoder." },
+    { "id": "output_probs", "status": "pass", "evidence": "Observed green probability bar chart aligned with probability table highlighting 'chat 0.62' (sum=1.00, dynamic caption 'next token after le') and 'Illustrative values' disclosure." }
+  ],
+  "edges": [
+    { "id": "e01_src_tok_emb", "from": "source_tokens", "from_port": "bottom", "to": "source_embedding", "to_port": "top", "kind": "data", "status": "pass", "evidence": "Observed vertical arrow from source token box bottom into Token embedding top." },
+    { "id": "e02_src_emb_add", "from": "source_embedding", "from_port": "bottom", "to": "source_pos_add", "to_port": "top", "kind": "data", "status": "pass", "evidence": "Observed elbow arrow from Token embedding bottom into (+) top." },
+    { "id": "e03_src_pe_add", "from": "source_pos_enc", "from_port": "right", "to": "source_pos_add", "to_port": "left", "kind": "data", "status": "pass", "evidence": "Observed horizontal arrow from Positional encoding right into (+) left." },
+    { "id": "e04_src_to_enc", "from": "source_pos_add", "from_port": "bottom", "to": "enc_self_attn", "to_port": "in", "kind": "self_attn", "status": "pass", "evidence": "Observed blue orthogonal wire routing cleanly around Encoder left gutter into Self-attention top." },
+    { "id": "e05_enc_sa_main", "from": "enc_self_attn", "from_port": "bottom", "to": "enc_self_norm", "to_port": "main_in", "kind": "self_attn", "status": "pass", "evidence": "Observed blue arrow from Self-attention bottom into inline (+) top and down into LayerNorm." },
+    { "id": "e06_enc_sa_res", "from": "source_pos_add", "from_port": "res_tap", "to": "enc_self_norm", "to_port": "residual_in", "kind": "residual", "status": "pass", "evidence": "Observed black residual bypass tapping above Self-attention and entering inline (+) right port." },
+    { "id": "e07_enc_norm_ffn", "from": "enc_self_norm", "from_port": "bottom", "to": "enc_ffn", "to_port": "top", "kind": "data", "status": "pass", "evidence": "Observed vertical arrow from LayerNorm 1 bottom into Feed-forward top." },
+    { "id": "e08_enc_ffn_main", "from": "enc_ffn", "from_port": "bottom", "to": "enc_ffn_norm", "to_port": "main_in", "kind": "data", "status": "pass", "evidence": "Observed vertical arrow from Feed-forward bottom through inline (+) into LayerNorm 2." },
+    { "id": "e09_enc_ffn_res", "from": "enc_self_norm", "from_port": "res_tap", "to": "enc_ffn_norm", "to_port": "residual_in", "kind": "residual", "status": "pass", "evidence": "Observed black residual bypass tapping below LayerNorm 1 and entering inline (+) right port." },
+    { "id": "e10_enc_to_mem", "from": "enc_ffn_norm", "from_port": "bottom", "to": "encoder_memory", "to_port": "left", "kind": "data", "status": "pass", "evidence": "Observed clean zero-overlap wire exiting Encoder LayerNorm 2 bottom into Encoder memory left center." },
+    { "id": "e11_tgt_to_add", "from": "target_prefix", "from_port": "top", "to": "target_pos_add", "to_port": "left", "kind": "data", "status": "pass", "evidence": "Observed arrow from 2x2 '<bos> je / vois le' pill box top through purple embedding strip into target (+) left." },
+    { "id": "e12_tgt_pe_add", "from": "target_pos_enc", "from_port": "left", "to": "target_pos_add", "to_port": "right", "kind": "data", "status": "pass", "evidence": "Observed horizontal arrow from target Positional encoding left into target (+) right." },
+    { "id": "e13_tgt_to_dec", "from": "target_pos_add", "from_port": "top", "to": "dec_masked_attn", "to_port": "bottom", "kind": "self_attn", "status": "pass", "evidence": "Observed straight vertical purple arrow from target (+) up into Masked self-attention bottom." },
+    { "id": "e14_dec_msa_main", "from": "dec_masked_attn", "from_port": "top", "to": "dec_masked_norm", "to_port": "main_in", "kind": "self_attn", "status": "pass", "evidence": "Observed upward purple arrow from Masked self-attention into inline (+) and LayerNorm 1." },
+    { "id": "e15_dec_msa_res", "from": "target_pos_add", "from_port": "res_tap", "to": "dec_masked_norm", "to_port": "residual_in", "kind": "residual", "status": "pass", "evidence": "Observed black residual bypass from Decoder entry gutter entering inline (+) right port." },
+    { "id": "e16_cross_q", "from": "dec_masked_norm", "from_port": "top", "to": "dec_cross_attn", "to_port": "Q", "kind": "data", "status": "pass", "evidence": "Observed purple elbow routing from Decoder LayerNorm 1 top directly into Cross-attention Q box bottom." },
+    { "id": "e17_cross_k", "from": "encoder_memory", "from_port": "out_k", "to": "dec_cross_attn", "to_port": "K", "kind": "cross_attn", "status": "pass", "evidence": "Observed orange wire from Encoder memory right entering Cross-attention K box bottom with zero text clash." },
+    { "id": "e18_cross_v", "from": "encoder_memory", "from_port": "out_v", "to": "dec_cross_attn", "to_port": "V", "kind": "cross_attn", "status": "pass", "evidence": "Observed orange branch from bus dot entering Cross-attention V box bottom with zero text clash." },
+    { "id": "e19_dec_ca_main", "from": "dec_cross_attn", "from_port": "top", "to": "dec_cross_norm", "to_port": "main_in", "kind": "cross_attn", "status": "pass", "evidence": "Observed upward orange arrow from Cross-attention top through inline (+) into LayerNorm 2." },
+    { "id": "e20_dec_ca_res", "from": "dec_masked_norm", "from_port": "res_tap", "to": "dec_cross_norm", "to_port": "residual_in", "kind": "residual", "status": "pass", "evidence": "Observed black residual bypass tapping above LayerNorm 1 and entering Cross-attention inline (+) right port." },
+    { "id": "e21_dec_ca_ffn", "from": "dec_cross_norm", "from_port": "top", "to": "dec_ffn", "to_port": "bottom", "kind": "data", "status": "pass", "evidence": "Observed vertical arrow from LayerNorm 2 top into Decoder Feed-forward bottom." },
+    { "id": "e22_dec_ffn_main", "from": "dec_ffn", "from_port": "top", "to": "dec_ffn_norm", "to_port": "main_in", "kind": "data", "status": "pass", "evidence": "Observed upward arrow from Decoder Feed-forward through inline (+) into top LayerNorm 3." },
+    { "id": "e23_dec_ffn_res", "from": "dec_cross_norm", "from_port": "res_tap", "to": "dec_ffn_norm", "to_port": "residual_in", "kind": "residual", "status": "pass", "evidence": "Observed black residual bypass tapping above LayerNorm 2 and entering FFN inline (+) right port." },
+    { "id": "e24_dec_to_lin", "from": "dec_ffn_norm", "from_port": "right", "to": "linear_softmax", "to_port": "left", "kind": "data", "status": "pass", "evidence": "Observed straight horizontal black arrow from Decoder top LayerNorm right into Linear + Softmax left." },
+    { "id": "e25_lin_to_prob", "from": "linear_softmax", "from_port": "bottom", "to": "output_probs", "to_port": "top", "kind": "data", "status": "pass", "evidence": "Observed vertical arrow from Linear + Softmax bottom directly above probability bar chart and table." }
+  ],
+  "verdict": "PASS",
+  "defects": []
+}

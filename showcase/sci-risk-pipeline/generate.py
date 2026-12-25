@@ -22,7 +22,7 @@ def main() -> int:
     spec_src = REPO / "skills" / "figcraft" / "examples" / "specs" / "sci-pipeline.json"
     spec = json.loads(spec_src.read_text(encoding="utf-8"))
     spec_out = HERE / "spec.json"
-    spec_out.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    spec_out.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     fig = sci_arch_kit.SCIFigure.from_spec(spec)
     manifest = fig.export(HERE / "figure", png_scale=2.5)
@@ -38,10 +38,10 @@ def main() -> int:
 
     manifest["files"] = ["figure.svg", "figure.pdf", "preview.png"]
     manifest["export"]["png"] = {"file": "preview.png", "bytes": preview.stat().st_size, "width_px": pw, "height_px": ph, "scale": 2.5}
-    (HERE / "figure.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (HERE / "figure.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     rec = audit_figure.init_audit(spec_out, preview, revision="r1", clean_metadata=False)
-    (HERE / "audit.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (HERE / "audit.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(
         f"[Hero 01] topo_ok={manifest['topology']['ok']} edges={manifest['topology']['edge_count']} "
         f"lint_ok={manifest['lint']['ok']} pure_vector={manifest['lint']['pure_vector']} "

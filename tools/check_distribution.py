@@ -57,40 +57,78 @@ def check_no_escaping_links() -> None:
 def check_size() -> None:
     files = [p for p in SKILL_DIR.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     total_mb = sum(p.stat().st_size for p in files) / (1024 * 1024)
-    print(f"[OK] skills/figcraft footprint: {len(files)} files, {total_mb:.2f} MiB")
+    print(f"[OK] skills/figcraft footprint: {len(files)} files, {total_mb:.2f} MiB (target <= 1.50 MiB, hard cap < 5.00 MiB)")
     assert total_mb < 5.0, f"Skill folder too large ({total_mb:.2f} MiB >= 5.0 MiB)"
 
 
 def check_isolated_copy() -> None:
     with tempfile.TemporaryDirectory(prefix="figcraft-isolated-") as td:
         dst = Path(td) / "figcraft"
+        out_dir = Path(td) / "out"
         shutil.copytree(SKILL_DIR, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         for args in (
             [sys.executable, str(dst / "scripts" / "doctor.py")],
             [sys.executable, str(dst / "scripts" / "render.py"), "--list"],
+            [sys.executable, str(dst / "scripts" / "explainer_kit.py"), "--self-test", "--layout", "encoder-decoder", "--out", str(out_dir / "transformer")],
             [sys.executable, str(dst / "scripts" / "check.py")],
         ):
             proc = subprocess.run(args, cwd=td, capture_output=True, text=True)
             assert proc.returncode == 0, f"Isolated check failed ({args}):\n{proc.stdout}\n{proc.stderr}"
-    print("[OK] Isolated single-folder copy passed doctor.py & check.py")
+        assert (out_dir / "transformer.svg").is_file(), "Isolated explainer_kit did not generate standalone SVG"
+    print("[OK] Isolated single-folder copy passed doctor.py, explainer_kit --self-test & check.py")
 
 
 def check_clean_artifacts() -> None:
-    """Verify zero personal workspace paths leaked and every showcase manifest file exists."""
+    """Verify zero personal workspace paths leaked, NOTICE parity, and showcase manifests/audits."""
     import json
 
     forbidden = ("C:\\Awork", "C:/Awork", "C:\\Users\\", "/Users/", "C:\\Asoftware")
     leaks: list[str] = []
     for folder in (SKILL_DIR, REPO / "showcase", REPO / "docs", REPO / "prompts"):
         for p in folder.rglob("*"):
-            if not p.is_file() or p.suffix.lower() not in (".py", ".md", ".json", ".txt", ".yaml", ".yml"):
+            if not p.is_file() or p.suffix.lower() not in (".py", ".md", ".json", ".txt", ".yaml", ".yml", ".svg"):
                 continue
             txt_body = p.read_text(encoding="utf-8", errors="replace")
             for pat in forbidden:
                 if pat in txt_body:
                     leaks.append(f"{p.relative_to(REPO).as_posix()} contains {pat!r}")
     assert not leaks, "Personal path leak detected:\n  " + "\n  ".join(leaks)
-    print("[OK] Zero personal workspace path leaks across skills/, showcase/, docs/, prompts/")
+    print("[OK] Zero personal workspace path leaks across skills/, showcase/, docs/, prompts/ (incl. SVGs)")
+
+    for notice_p in (REPO / "NOTICE.md", SKILL_DIR / "NOTICE.md"):
+        body = notice_p.read_text(encoding="utf-8")
+        assert "paper-craft-skills" in body, f"Missing paper-craft-skills attribution in {notice_p.relative_to(REPO)}"
+    print("[OK] Both root and skill NOTICE.md include upstream attributions")
+
+    # Cross-platform LF check on audited showcase specs (prevents CRLF/LF SHA-256 drift on Linux/GitHub checkouts)
+    crlf_files: list[str] = []
+    for sp in list((REPO / "showcase").rglob("spec.json")) + list((SKILL_DIR / "examples" / "specs").glob("*.json")):
+        if b"\r\n" in sp.read_bytes():
+            crlf_files.append(sp.relative_to(REPO).as_posix())
+    assert not crlf_files, f"CRLF line endings found in audited/example spec JSON(s): {crlf_files}"
+    print("[OK] All showcase and bundled spec JSONs use LF line endings (cross-platform SHA-256 stable)")
+
+    # Validate every showcase audit.json (Hero 01–04)
+    for aud in sorted((REPO / "showcase").rglob("audit.json")):
+        sdir = aud.parent
+        img = sdir / "preview.png"
+        spec_cand = sdir / "spec.json"
+        cmd = [sys.executable, str(SKILL_DIR / "scripts" / "audit_figure.py"), "validate", "--audit", str(aud), "--image", str(img)]
+        if spec_cand.is_file():
+            cmd.extend(["--spec", str(spec_cand)])
+        proc_aud = subprocess.run(cmd, capture_output=True, text=True)
+        assert proc_aud.returncode == 0, f"RenderAudit failed for {aud.relative_to(REPO)}:\n{proc_aud.stdout}\n{proc_aud.stderr}"
+    print("[OK] All showcase RenderAudit v2 ledgers validated cleanly (exit code 0)")
+
+    # Hero 04 canonical 8 files & spec parity with bundled example
+    h4 = REPO / "showcase" / "transformer-explainer"
+    req_h4 = ("README.md", "generate.py", "spec.json", "figure.svg", "figure.pdf", "preview.png", "figure.manifest.json", "audit.json")
+    for fname in req_h4:
+        assert (h4 / fname).is_file(), f"Hero 04 missing canonical file: {fname}"
+    bundled_tf = json.loads((SKILL_DIR / "examples" / "specs" / "transformer-explainer.json").read_text(encoding="utf-8"))
+    showcase_tf = json.loads((h4 / "spec.json").read_text(encoding="utf-8"))
+    assert bundled_tf == showcase_tf, "Showcase Hero 04 spec.json diverged from bundled transformer-explainer.json"
+    print("[OK] Hero 04 canonical files present and spec matches bundled example")
 
     for mf in (REPO / "showcase").rglob("*.manifest.json"):
         data = json.loads(mf.read_text(encoding="utf-8"))

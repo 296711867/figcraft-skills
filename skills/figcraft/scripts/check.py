@@ -26,10 +26,12 @@ SKILL = SCRIPTS_DIR.parent
 
 import audit_figure  # noqa: E402
 import check_tiling  # noqa: E402
-from core.glyphs import GLYPH_REGISTRY, render_glyph  # noqa: E402
-from core.style_presets import data_palette_names, get_style, style_names  # noqa: E402
+from core.glyphs import EXPLAINER_GLYPHS, GLYPH_REGISTRY, render_glyph  # noqa: E402
+from core.style_presets import data_palette_names, get_explainer_palette, get_style, style_names  # noqa: E402
 from core.typography import PrintScale  # noqa: E402
+import explainer_kit  # noqa: E402
 import export_and_lint  # noqa: E402
+import merge_deck  # noqa: E402
 import probe_geometry  # noqa: E402
 import render  # noqa: E402
 import sci_arch_kit  # noqa: E402
@@ -39,7 +41,7 @@ import system_arch  # noqa: E402
 def rejects(call) -> None:
     try:
         call()
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, FileNotFoundError):
         return
     raise AssertionError("Invalid input was unexpectedly accepted.")
 
@@ -127,7 +129,10 @@ def test_sci_arch_and_glyphs(tmp: Path) -> None:
     ps = PrintScale(width_mm=180.0, canvas_w=1160.0)
     assert 15.0 < ps.pt_to_svg(7.0) < 17.0
 
-    # 2. All scientific glyphs produce valid SVG fragments
+    # 2. All 36 scientific & mechanism glyphs produce valid SVG fragments
+    assert len(GLYPH_REGISTRY) == 36, f"Expected 36 glyphs, got {len(GLYPH_REGISTRY)}"
+    assert EXPLAINER_GLYPHS <= set(GLYPH_REGISTRY), "Missing explainer glyphs in GLYPH_REGISTRY"
+    assert len(style_names()) == 5 and "explainer" not in style_names(), style_names()
     for gname in GLYPH_REGISTRY:
         frag = render_glyph(gname, 10, 10, 120, 60)
         ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{frag}</svg>')
@@ -135,6 +140,8 @@ def test_sci_arch_and_glyphs(tmp: Path) -> None:
     # 3. Bookend-12 flagship (strict 12 nodes, 11 edges, >=6pt body print size, exact 180 mm PDF width)
     spec12 = sci_arch_kit.demo_bookend12_spec()
     fig12 = sci_arch_kit.SCIFigure.from_spec(spec12)
+    svg12 = fig12.build_svg()
+    assert 'id="hero-title"' not in svg12 and 'id="comparison-strip"' not in svg12, "Morandi SCI figure must stay free of explainer banners"
     m12 = fig12.export(tmp / "sci_bookend12", png_scale=1.5)
     assert m12["topology"]["ok"], m12["topology"]["issues"]
     assert m12["topology"]["node_count"] == 12 and m12["topology"]["edge_count"] == 11
@@ -297,8 +304,235 @@ def test_linter_and_audit(tmp: Path) -> None:
     assert "vertical_diff" in tile_res
 
 
+def test_explainer_and_deck(tmp: Path) -> None:
+    # 1. Explainer semantic palettes
+    for theme in ("editorial", "sketchnote"):
+        pal = get_explainer_palette(theme)
+        assert "encoder" in pal and "cross" in pal and "norm" in pal
+
+    # 2. Live Scaled Dot-Product Attention math verification (both unmasked and causal)
+    att_spec = explainer_kit.demo_attention_mechanism_spec("sketchnote")
+    calc = explainer_kit.compute_scaled_dot_product_attention(att_spec["Q"], att_spec["K"], att_spec["V"], causal_mask=False)
+    w_arr = np.asarray(calc["weights"], dtype=float)
+    assert np.allclose(w_arr.sum(axis=1), 1.0)
+    calc_c = explainer_kit.compute_scaled_dot_product_attention(att_spec["Q"], att_spec["K"], att_spec["V"], causal_mask=True)
+    wc_arr = np.asarray(calc_c["weights"], dtype=float)
+    assert np.allclose(wc_arr.sum(axis=1), 1.0)
+    assert np.allclose(np.triu(wc_arr, k=1), 0.0)
+
+    # 3. Hero 04 Transformer Explainer (encoder-decoder) + Mechanism Flow (sketchnote & editorial)
+    tf_spec = explainer_kit.demo_transformer_spec()
+    tf_fig = explainer_kit.ExplainerFigure.from_spec(tf_spec)
+    tf_man = tf_fig.export(tmp / "transformer_explainer", png_scale=1.5)
+    assert tf_man["topology"]["ok"], tf_man["topology"]["issues"]
+    assert tf_man["topology"]["node_count"] == 20 and tf_man["topology"]["edge_count"] == 25
+    assert tf_man["lint"]["ok"], tf_man["lint"]["errors"]
+    assert tf_man["lint"]["pure_vector"] is True
+    assert tf_man["lint"]["min_print_font_pt"] >= 6.0, tf_man["lint"]
+    tf_svg = (tmp / "transformer_explainer.svg").read_text(encoding="utf-8")
+    assert "Replace Recurrence with Attention" in tf_svg and "Recurence" not in tf_svg
+
+    try:
+        import pymupdf
+
+        with pymupdf.open(tmp / "transformer_explainer.pdf") as doc:
+            pg = doc[0]
+            page_w_mm = pg.rect.width * 25.4 / 72.0
+            assert abs(page_w_mm - 180.0) < 0.8, f"Expected 180 mm PDF width, got {page_w_mm:.2f} mm"
+            assert len(pg.get_images(full=True)) == 0, "Transformer PDF should contain zero embedded raster images"
+            assert "Recurrence" in pg.get_text("text")
+    except ImportError:
+        pass
+
+    for theme in ("editorial", "sketchnote"):
+        mspec = explainer_kit.demo_attention_mechanism_spec(theme)
+        mfig = explainer_kit.ExplainerFigure.from_spec(mspec)
+        mman = mfig.export(tmp / f"attn_{theme}", png_scale=1.2)
+        assert mman["topology"]["ok"] and mman["lint"]["ok"], (theme, mman["topology"], mman["lint"])
+        assert mman["lint"]["min_print_font_pt"] >= 6.0, (theme, mman["lint"])
+
+    # 4. Scientific counterexamples (must all be rejected!)
+    bad_swap = json.loads(json.dumps(tf_spec))
+    bad_swap["cross_wiring"]["Q_from"] = "encoder_memory"
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(bad_swap).build_svg())
+
+    # P0-3 counterexample: invalid feedback loop Q_from=dec_ffn_norm must be rejected
+    bad_loop = json.loads(json.dumps(tf_spec))
+    bad_loop["cross_wiring"]["Q_from"] = "dec_ffn_norm"
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(bad_loop).build_svg())
+
+    # P1-1 counterexample: target_prefix length mismatch vs masked/cross attention must fail
+    bad_dim = json.loads(json.dumps(tf_spec))
+    bad_dim["example"]["target_prefix"] = ["<bos>", "le"]  # length 2 vs 4x4 / 4x6 matrices
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(bad_dim).build_svg())
+
+    bad_leak = json.loads(json.dumps(tf_spec))
+    bad_leak["masked_self_attention_weights"][0] = [0.8, 0.2, 0.0, 0.0]
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(bad_leak).build_svg())
+
+    bad_prob = json.loads(json.dumps(tf_spec))
+    bad_prob["output_distribution"]["probabilities"] = [0.62, 0.14, 0.08, 0.05, 0.02, -0.05]
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(bad_prob).build_svg())
+
+    bad_typo = json.loads(json.dumps(tf_spec))
+    bad_typo["comparison"]["heading"] = "Key Contribution: Replace Recurence with Attention"
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(bad_typo).build_svg())
+
+    # P1-4 dynamic next-token caption check
+    custom_tgt = json.loads(json.dumps(tf_spec))
+    custom_tgt["example"]["target_prefix"] = ["<bos>", "je", "vois", "un"]
+    custom_svg = explainer_kit.ExplainerFigure.from_spec(custom_tgt).build_svg()
+    assert "(next token after un)" in custom_svg and "(next token after le)" not in custom_svg
+
+    # P1-2 data-driven Z check: zeroing V must change generated SVG
+    att_z1 = explainer_kit.demo_attention_mechanism_spec("sketchnote")
+    att_z0 = json.loads(json.dumps(att_z1))
+    att_z0["V"] = [[0.0, 0.0, 0.0] for _ in att_z0["V"]]
+    svg_z1 = explainer_kit.ExplainerFigure.from_spec(att_z1).build_svg()
+    svg_z0 = explainer_kit.ExplainerFigure.from_spec(att_z0).build_svg()
+    assert svg_z1 != svg_z0 and "0.00" in svg_z0
+
+    # P1-3 dynamic 5-token layout must keep strictly forward arrows, and 7 tokens must be rejected
+    att_5 = json.loads(json.dumps(att_z1))
+    att_5["tokens"] = ["I", "love", "very", "deep", "AI"]
+    att_5["Q"].append([0.5, 0.5, 0.5, 0.5])
+    att_5["K"].append([0.5, 0.5, 0.5, 0.5])
+    att_5["V"].append([0.4, 0.5, 0.6])
+    fig_5 = explainer_kit.ExplainerFigure.from_spec(att_5)
+    svg_5 = fig_5.build_svg()
+    lint_5 = export_and_lint.lint_svg(svg_5, width_mm=180.0, strict_pure_vector=True, strict_font_floor=True)
+    assert lint_5["ok"] and lint_5["min_print_font_pt"] >= 6.0, lint_5
+    root_5 = ET.fromstring(svg_5)
+    for ln in root_5.iter():
+        if ln.tag.endswith("line") and ln.attrib.get("marker-end") == "url(#arr-enc)":
+            assert float(ln.attrib["x2"]) > float(ln.attrib["x1"]) + 10.0, f"Inverted/zero-length arrow: {ln.attrib}"
+
+    att_7 = json.loads(json.dumps(att_z1))
+    att_7["tokens"] = [f"t{i}" for i in range(7)]
+    att_7["Q"] = [[1.0, 0.0]] * 7
+    att_7["K"] = [[1.0, 0.0]] * 7
+    att_7["V"] = [[1.0, 0.0]] * 7
+    rejects(lambda: explainer_kit.ExplainerFigure.from_spec(att_7).build_svg())
+
+    # P1-7 strict font-floor counterexamples (<6 pt direct AND via <g transform="scale(0.5)">)
+    tiny_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800"><text x="100" y="100" font-size="12.0">tiny</text></svg>'
+    tiny_lint = export_and_lint.lint_svg(tiny_svg, width_mm=180.0, strict_font_floor=True)
+    assert not tiny_lint["ok"] and any(e["code"] == "SVG011" for e in tiny_lint["errors"]), tiny_lint
+
+    scaled_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800"><g transform="scale(0.5)"><text x="100" y="100" font-size="18.0">scaled</text></g></svg>'
+    scaled_lint = export_and_lint.lint_svg(scaled_svg, width_mm=180.0, strict_font_floor=True)
+    assert not scaled_lint["ok"] and scaled_lint["min_print_font_pt"] < 4.0, scaled_lint
+
+    # 5. Port-aware RenderAudit v2 tests for explainer
+    tf_spec_p = tmp / "tf.spec.json"
+    tf_spec_p.write_text(json.dumps(tf_spec), encoding="utf-8", newline="\n")
+    tf_png_p = tmp / "transformer_explainer.png"
+    tf_aud_p = tmp / "tf.audit.json"
+    rec = audit_figure.init_audit(tf_spec_p, tf_png_p)
+    assert rec["figure_kind"] == "explainer"
+    assert len(rec["nodes"]) == 20 and len(rec["edges"]) == 25, (len(rec["nodes"]), len(rec["edges"]))
+    good_tf = json.loads(json.dumps(rec))
+    good_tf["verdict"] = "PASS"
+    good_tf["visual_inspector"] = "test-suite-check"
+    for q in good_tf["topology_four_questions"].values():
+        q["status"] = "pass"
+        q["evidence"] = "verified in regression test"
+    for item in good_tf["nodes"] + good_tf["edges"]:
+        item["status"] = "pass"
+        item["evidence"] = "verified in regression test"
+    tf_aud_p.write_text(json.dumps(good_tf), encoding="utf-8", newline="\n")
+    assert audit_figure.validate_audit(tf_aud_p, tf_png_p, tf_spec_p)[0] == 0
+
+    # P0-1 counterexamples: stripping spec_sha256 + omitting --spec + dropping edges MUST fail with code 2
+    # EVEN if figure_kind is deleted or spoofed to "data"!
+    for spoof_mode in ("keep", "delete_kind", "spoof_data"):
+        bypass_tf = json.loads(json.dumps(good_tf))
+        bypass_tf["spec_file"] = ""
+        bypass_tf["spec_sha256"] = ""
+        bypass_tf["edges"] = []
+        if spoof_mode == "delete_kind":
+            bypass_tf.pop("figure_kind", None)
+        elif spoof_mode == "spoof_data":
+            bypass_tf["figure_kind"] = "data"
+        tf_aud_p.write_text(json.dumps(bypass_tf), encoding="utf-8", newline="\n")
+        assert audit_figure.validate_audit(tf_aud_p, tf_png_p, None)[0] == 2, f"Specless PASS bypass ({spoof_mode}) must fail!"
+
+    # Spoofing figure_kind even with bound spec must fail with code 2
+    spoof_kind = json.loads(json.dumps(good_tf))
+    spoof_kind["figure_kind"] = "data"
+    tf_aud_p.write_text(json.dumps(spoof_kind), encoding="utf-8", newline="\n")
+    assert audit_figure.validate_audit(tf_aud_p, tf_png_p, tf_spec_p)[0] == 2, "Spoofed figure_kind with bound spec must fail!"
+
+    # Deleting 1 residual edge must fail port-aware audit
+    drop_res = json.loads(json.dumps(good_tf))
+    drop_res["edges"] = [e for e in drop_res["edges"] if e["id"] != "e06_enc_sa_res"]
+    tf_aud_p.write_text(json.dumps(drop_res), encoding="utf-8", newline="\n")
+    assert audit_figure.validate_audit(tf_aud_p, tf_png_p, tf_spec_p)[0] == 2
+
+    # Swapping K port -> V port must fail port-aware audit
+    swap_port = json.loads(json.dumps(good_tf))
+    for e in swap_port["edges"]:
+        if e["id"] == "e17_cross_k":
+            e["to_port"] = "V"
+    tf_aud_p.write_text(json.dumps(swap_port), encoding="utf-8", newline="\n")
+    assert audit_figure.validate_audit(tf_aud_p, tf_png_p, tf_spec_p)[0] == 2
+
+    # 6. Deck merger tests (natural order, ignore drafts, RGBA+RGB-tRNS->white, aspect fit, 960x540 pt PDF, true vector PDF)
+    import importlib.util
+
+    has_pptx = importlib.util.find_spec("pptx") is not None
+    deck_dir = tmp / "deck_sample"
+    img_dir = deck_dir / "images"
+    img_dir.mkdir(parents=True)
+    Image.new("RGB", (640, 360), (235, 242, 250)).save(img_dir / "1-cover.png")
+    rgba = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+    for px in range(100, 300):
+        for py in range(80, 220):
+            rgba.putpixel((px, py), (49, 94, 155, 255))
+    rgba.save(img_dir / "2-rgba-4x3.png")
+    # RGB PNG with tRNS transparency key (black color key -> must composite to white, NOT black!)
+    rgb_trns = Image.new("RGB", (120, 90), (0, 0, 0))
+    rgb_trns.save(img_dir / "3-rgb-trns.png", transparency=(0, 0, 0))
+    Image.new("RGB", (300, 500), (245, 240, 250)).save(img_dir / "10-portrait.png")
+    Image.new("RGB", (200, 200), (255, 0, 0)).save(img_dir / "draft_backup.png")  # MUST be ignored!
+    # Slide 1 paired with pure-vector PDF; Slide 10 paired with raster-backed PDF -> vector_pages must be 1, not 2!
+    if (tmp / "transformer_explainer.pdf").is_file():
+        (img_dir / "1-cover.pdf").write_bytes((tmp / "transformer_explainer.pdf").read_bytes())
+    Image.new("RGB", (300, 500), (245, 240, 250)).save(img_dir / "10-portrait.pdf", resolution=144.0)
+
+    fmts = ("pptx", "pdf") if has_pptx else ("pdf",)
+    drep = merge_deck.merge_deck(deck_dir=deck_dir, out_base=deck_dir / "out", fit="contain", formats=fmts, expect_count=4)
+    assert drep["slide_count"] == 4
+    assert [s["title"] for s in drep["slides"]] == ["1-cover", "2-rgba-4x3", "3-rgb-trns", "10-portrait"], drep["slides"]
+    if has_pptx:
+        assert drep["outputs"]["pptx"]["delivery_mode"] == "image-based"
+    assert drep["outputs"]["pdf"]["pages"] == 4
+    assert drep["outputs"]["pdf"]["page_size_pt"] == [960.0, 540.0]
+
+    rejects(lambda: merge_deck.merge_deck(deck_dir=deck_dir, out_base=deck_dir / "bad_strict", fit="strict-16x9", formats=("pdf",)))
+    rejects(lambda: merge_deck.merge_deck(deck_dir=deck_dir, out_base=deck_dir / "bad_cnt", expect_count=6, formats=("pdf",)))
+    rejects(lambda: merge_deck.resolve_slide_sources(deck_dir=tmp / "empty_dir_missing"))
+
+    # Verify both RGBA and RGB+tRNS transparent pixels composite onto WHITE
+    assert merge_deck._load_clean_rgb(img_dir / "2-rgba-4x3.png").getpixel((5, 5)) == (255, 255, 255)
+    assert merge_deck._load_clean_rgb(img_dir / "3-rgb-trns.png").getpixel((5, 5)) == (255, 255, 255)
+    try:
+        import pymupdf
+
+        assert drep["outputs"]["pdf"]["pdf_pages_embedded"] == 2
+        assert drep["outputs"]["pdf"]["vector_pages"] == 1, f"Raster PDF miscounted as vector: {drep['outputs']['pdf']}"
+        with pymupdf.open(deck_dir / "out.pdf") as ddoc:
+            assert len(ddoc) == 4
+            for pg in ddoc:
+                assert abs(pg.rect.width - 960.0) < 0.5 and abs(pg.rect.height - 540.0) < 0.5
+            assert len(ddoc[0].get_images(full=True)) == 0
+            assert "Recurrence" in ddoc[0].get_text("text")
+    except ImportError:
+        pass
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="FigCraft 2.0 Comprehensive Verification Suite")
+    ap = argparse.ArgumentParser(description="FigCraft 2.1 Comprehensive Verification Suite")
     ap.add_argument("--full", action="store_true", help="Run all 20 chart types across all 4 palettes")
     args = ap.parse_args()
 
@@ -310,12 +544,14 @@ def main() -> int:
         test_sci_arch_and_glyphs(tmp)
         test_system_arch_and_skins(tmp)
         test_linter_and_audit(tmp)
+        test_explainer_and_deck(tmp)
 
     mode = "FULL (20x4 palettes)" if args.full else "STANDARD"
     print(
         f"PASS [{mode}]: {n_cat} catalog types; statistical semantics; "
         f"pure-vector matrices; 4 SCI layouts + {len(GLYPH_REGISTRY)} glyphs; "
-        f"5 system skins; SVG linter; RenderAudit v2 tamper check; probe_geometry fallback."
+        f"explainer (encoder-decoder + mechanism-flow) + port-aware RenderAudit v2; "
+        f"16:9 vector-aware merge_deck; 5 system skins; SVG linter; probe_geometry fallback."
     )
     return 0
 

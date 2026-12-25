@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""24 parameterized pure-vector scientific micro-visual primitives for FigCraft 2.0.
+"""36 parameterized pure-vector scientific & mechanism micro-visual primitives for FigCraft 2.1.
 
 Every glyph takes a unified bounding box (x, y, w, h) plus primary/accent colors
 and stays strictly inside its box so sub-boxes never suffer clipping or collisions.
@@ -145,13 +145,35 @@ def glyph_layer_stack(x: float, y: float, w: float, h: float, color: str = "#4B6
 
 
 def glyph_attention_matrix(x: float, y: float, w: float, h: float, color: str = "#4B6F91", **kw: Any) -> str:
-    """Multi-cell attention / similarity heatmap grid."""
+    """Multi-cell attention / similarity heatmap grid (supports explicit normalized `weights`)."""
+    weights = kw.get("weights")
+    palette = kw.get("shades", ["#F8FAFC", "#DBE7F3", "#B4C8DC", "#7FA0BF", "#4B6F91"])
+    elems = []
+    if weights is not None:
+        rows = len(weights)
+        cols = len(weights[0]) if rows > 0 else 0
+        if rows <= 0 or cols <= 0:
+            raise ValueError("weights must be a non-empty 2D sequence")
+        cell = min((w - 10.0) / cols, (h - 8.0) / rows)
+        gw, gh = cell * cols, cell * rows
+        gx, gy = x + (w - gw) / 2.0, y + (h - gh) / 2.0
+        vmax = max(max(float(v) for v in row) for row in weights) or 1.0
+        for r in range(rows):
+            for c in range(cols):
+                val = max(0.0, float(weights[r][c]))
+                norm = min(1.0, val / vmax) if vmax > 0 else 0.0
+                idx = min(len(palette) - 1, int(round(norm * (len(palette) - 1))))
+                elems.append(
+                    f'  <rect x="{gx+c*cell:.1f}" y="{gy+r*cell:.1f}" width="{cell:.1f}" height="{cell:.1f}" '
+                    f'fill="{palette[idx]}" stroke="#FFFFFF" stroke-width="0.9"/>'
+                )
+        elems.append(f'  <rect x="{gx:.1f}" y="{gy:.1f}" width="{gw:.1f}" height="{gh:.1f}" fill="none" stroke="{color}" stroke-width="1.15"/>')
+        return "\n".join(elems)
+
     size = min(w - 16.0, h - 10.0)
     gx, gy = x + (w - size) / 2.0, y + (h - size) / 2.0
     n = int(kw.get("n", 5))
     cell = size / n
-    palette = kw.get("shades", ["#F8FAFC", "#DBE7F3", "#B4C8DC", "#7FA0BF", "#4B6F91"])
-    elems = []
     for r in range(n):
         for c in range(n):
             dist = abs(r - c)
@@ -488,6 +510,360 @@ def glyph_check_cross(x: float, y: float, w: float, h: float, color: str = "#4D7
     )
 
 
+# ---------------------------------------------------------------------------
+# Mechanism Explainer & Neural Architecture Primitives (10)
+# ---------------------------------------------------------------------------
+def glyph_position_encoding(x: float, y: float, w: float, h: float, color: str = "#76519B", **kw: Any) -> str:
+    """Multi-frequency sinusoidal/cosine positional encoding waves."""
+    frequencies = kw.get("frequencies", (1.2, 2.5, 4.0))
+    samples = max(16, int(kw.get("samples", 44)))
+    colors = kw.get("colors", [color, "#9D7EC0", "#B9A2D6"])
+    x0, x1 = x + 6.0, x + w - 6.0
+    cy = y + h / 2.0
+    amp = max(4.0, (h - 10.0) * 0.40)
+    elems = [
+        f'  <line x1="{x0:.1f}" y1="{cy:.1f}" x2="{x1:.1f}" y2="{cy:.1f}" stroke="#CBD5E1" stroke-width="0.9"/>',
+    ]
+    for idx, freq in enumerate(frequencies):
+        col = colors[idx % len(colors)]
+        pts = []
+        phase = idx * math.pi * 0.5
+        for i in range(samples + 1):
+            t = i / samples
+            val = math.sin(2.0 * math.pi * float(freq) * t + phase) * (1.0 - 0.14 * idx)
+            pts.append((x0 + t * (x1 - x0), cy - val * amp))
+        sw = 1.65 if idx == 0 else (1.25 if idx == 1 else 0.95)
+        elems.append(f'  <path d="{_line_path(pts)}" fill="none" stroke="{col}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+    return "\n".join(elems)
+
+
+def glyph_qkv_projection(x: float, y: float, w: float, h: float, color: str = "#315E9B", **kw: Any) -> str:
+    """Q / K / V projection micro-blocks with crisp fan-in wiring."""
+    labels = tuple(kw.get("labels", ("Q", "K", "V")))
+    n = max(1, len(labels))
+    fills = kw.get("colors", ["#B6CEE8", "#D0E0F2", "#B6CEE8"])
+    stroke = kw.get("stroke", color)
+    ink = kw.get("ink", "#192230")
+    font = kw.get("font", css_font_stack("cjk-sans"))
+    font_size = float(kw.get("font_size", 17.5))
+    show_arrows = bool(kw.get("show_arrows", True))
+
+    box_w = min(28.0, (w - (n - 1) * 8.0 - 8.0) / n)
+    box_h = min(24.0, h * 0.36)
+    gap = (w - 8.0 - n * box_w) / max(1, n - 1) if n > 1 else 0.0
+    x_start = x + 4.0 if n > 1 else x + (w - box_w) / 2.0
+
+    label_y = y + font_size * 0.95
+    box_y = label_y + 6.0
+    stem_y = min(y + h - 4.0, box_y + box_h + 15.0)
+    elems = []
+    centers: list[float] = []
+    for i, lab in enumerate(labels):
+        bx = x_start + i * (box_w + gap)
+        cx = bx + box_w / 2.0
+        centers.append(cx)
+        fill = fills[i % len(fills)]
+        elems.append(txt(cx, label_y, str(lab), size=font_size, weight="700", fill=ink, anchor="middle", font=font))
+        elems.append(
+            f'  <rect x="{bx:.1f}" y="{box_y:.1f}" width="{box_w:.1f}" height="{box_h:.1f}" rx="3.5" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="1.25"/>'
+        )
+    if show_arrows and centers:
+        mid_x = sum(centers) / len(centers)
+        join_y = box_y + box_h + (stem_y - (box_y + box_h)) * 0.52
+        for cx in centers:
+            elems.append(
+                f'  <path d="M {mid_x:.1f},{stem_y:.1f} V {join_y:.1f} H {cx:.1f} V {box_y + box_h + 2.0:.1f}" '
+                f'fill="none" stroke="{ink}" stroke-width="1.2"/>'
+            )
+            ay = box_y + box_h + 1.0
+            elems.append(f'  <polygon points="{cx:.1f},{ay:.1f} {cx-3.2:.1f},{ay+5.0:.1f} {cx+3.2:.1f},{ay+5.0:.1f}" fill="{ink}"/>')
+    return "\n".join(elems)
+
+
+def glyph_causal_attention(x: float, y: float, w: float, h: float, color: str = "#76519B", **kw: Any) -> str:
+    """Explicit lower-triangular causal-masked attention heatmap (upper triangle strictly masked)."""
+    weights = kw.get("weights")
+    mask = bool(kw.get("mask", True))
+    palette = kw.get("shades", ["#FAF8FD", "#E6DCF4", "#C1A7E2", "#9672C4", "#76519B"])
+    mask_fill = kw.get("mask_fill", "#EFEFF4")
+    mask_line = kw.get("mask_stroke", "#CBD5E1")
+
+    if weights is not None:
+        n = len(weights)
+        if n <= 0 or any(len(row) != n for row in weights):
+            raise ValueError("causal_attention weights must be a non-empty square matrix")
+        mat = [[float(v) for v in row] for row in weights]
+    else:
+        n = int(kw.get("n", 5))
+        mat = []
+        for r in range(n):
+            raw = [math.exp(-0.65 * (r - c)) if (not mask or c <= r) else 0.0 for c in range(n)]
+            s = sum(raw) or 1.0
+            mat.append([v / s for v in raw])
+
+    size = min(w - 8.0, h - 8.0)
+    gx, gy = x + (w - size) / 2.0, y + (h - size) / 2.0
+    cell = size / n
+    vmax = max((mat[r][c] for r in range(n) for c in range(n) if not (mask and c > r)), default=1.0) or 1.0
+    elems = []
+    for r in range(n):
+        for c in range(n):
+            cx0, cy0 = gx + c * cell, gy + r * cell
+            if mask and c > r:
+                elems.append(
+                    f'  <rect x="{cx0:.1f}" y="{cy0:.1f}" width="{cell:.1f}" height="{cell:.1f}" '
+                    f'fill="{mask_fill}" stroke="#FFFFFF" stroke-width="0.9"/>'
+                )
+                elems.append(
+                    f'  <line x1="{cx0+2.5:.1f}" y1="{cy0+cell-2.5:.1f}" x2="{cx0+cell-2.5:.1f}" y2="{cy0+2.5:.1f}" '
+                    f'stroke="{mask_line}" stroke-width="0.9"/>'
+                )
+            else:
+                norm = min(1.0, max(0.0, mat[r][c]) / vmax)
+                idx = min(len(palette) - 1, max(1, int(round(norm * (len(palette) - 1)))))
+                elems.append(
+                    f'  <rect x="{cx0:.1f}" y="{cy0:.1f}" width="{cell:.1f}" height="{cell:.1f}" '
+                    f'fill="{palette[idx]}" stroke="#FFFFFF" stroke-width="0.9"/>'
+                )
+    elems.append(f'  <rect x="{gx:.1f}" y="{gy:.1f}" width="{size:.1f}" height="{size:.1f}" fill="none" stroke="{color}" stroke-width="1.15"/>')
+    return "\n".join(elems)
+
+
+def glyph_cross_attention(x: float, y: float, w: float, h: float, color: str = "#C86B19", **kw: Any) -> str:
+    """Non-square n_query x n_key encoder-decoder cross-attention heatmap."""
+    weights = kw.get("weights")
+    palette = kw.get("shades", ["#FFFBF5", "#FDE7CC", "#F7C48B", "#E49547", "#C86B19"])
+    if weights is not None:
+        n_q = len(weights)
+        n_k = len(weights[0]) if n_q > 0 else 0
+        if n_q <= 0 or n_k <= 0:
+            raise ValueError("cross_attention weights must be non-empty 2D matrix")
+        mat = [[float(v) for v in row] for row in weights]
+    else:
+        n_q = int(kw.get("n_query", 3))
+        n_k = int(kw.get("n_key", 6))
+        mat = []
+        for r in range(n_q):
+            peak = (r + 0.5) * (n_k / max(1, n_q)) - 0.5
+            raw = [math.exp(-0.9 * (c - peak) ** 2) for c in range(n_k)]
+            s = sum(raw) or 1.0
+            mat.append([v / s for v in raw])
+    return glyph_attention_matrix(x, y, w, h, color=color, weights=mat, shades=palette)
+
+
+def glyph_mlp_network(x: float, y: float, w: float, h: float, color: str = "#315E9B", **kw: Any) -> str:
+    """Compact fully-connected multi-layer perceptron node-link micro-visual."""
+    layers = tuple(int(v) for v in kw.get("layers", (3, 4, 3)))
+    node_fill = kw.get("node_fill", "#B6CEE8")
+    edge_color = kw.get("edge_color", "#64748B")
+    node_r = float(kw.get("node_r", min(5.6, h / (max(layers) * 3.1))))
+    pad_x = max(node_r + 5.0, w * 0.14)
+    pad_y = max(node_r + 4.0, h * 0.14)
+    n_layers = len(layers)
+    xs = [x + w / 2.0] if n_layers == 1 else [x + pad_x + i * (w - 2 * pad_x) / (n_layers - 1) for i in range(n_layers)]
+    coords: list[list[tuple[float, float]]] = []
+    for li, cnt in enumerate(layers):
+        if cnt == 1:
+            ys = [y + h / 2.0]
+        else:
+            span = h - 2 * pad_y
+            ys = [y + pad_y + j * span / (cnt - 1) for j in range(cnt)]
+        coords.append([(xs[li], yy) for yy in ys])
+
+    elems = []
+    for li in range(n_layers - 1):
+        for x1, y1 in coords[li]:
+            for x2, y2 in coords[li + 1]:
+                elems.append(f'  <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{edge_color}" stroke-width="0.95" stroke-opacity="0.72"/>')
+    for layer_pts in coords:
+        for nx, ny in layer_pts:
+            elems.append(f'  <circle cx="{nx:.1f}" cy="{ny:.1f}" r="{node_r:.1f}" fill="{node_fill}" stroke="{color}" stroke-width="1.25"/>')
+    return "\n".join(elems)
+
+
+def glyph_embedding_memory(x: float, y: float, w: float, h: float, color: str = "#315E9B", **kw: Any) -> str:
+    """Stacked encoder memory representation token rows with vector ellipsis dots."""
+    rows = int(kw.get("rows", 6))
+    dims = int(kw.get("dims", 5))
+    shades = kw.get("shades", ["#DCE8F7", "#A9C6E8", "#6593C9", "#315E9B"])
+    split_ellipsis = bool(kw.get("split_ellipsis", True))
+    pad_x, pad_y = 6.0, 6.0
+    inner_w = w - 2 * pad_x
+    inner_h = h - 2 * pad_y
+    ellipsis_h = 20.0 if (split_ellipsis and rows >= 4) else 0.0
+    gap_y = 5.0
+    row_h = max(8.0, (inner_h - ellipsis_h - (rows - 1) * gap_y) / max(1, rows))
+    cell_w = inner_w / max(1, dims)
+    top_count = rows - 2 if (split_ellipsis and rows >= 4) else rows
+
+    elems = []
+    cur_y = y + pad_y
+    for r in range(rows):
+        if split_ellipsis and rows >= 4 and r == top_count:
+            mid_y = cur_y + ellipsis_h / 2.0
+            cx = x + w / 2.0
+            for dy in (-5.0, 0.0, 5.0):
+                elems.append(f'  <circle cx="{cx:.1f}" cy="{mid_y+dy:.1f}" r="1.7" fill="#475569"/>')
+            cur_y += ellipsis_h
+        for c in range(dims):
+            idx = (r * 3 + c * 2 + (r % 2)) % len(shades)
+            elems.append(
+                f'  <rect x="{x + pad_x + c * cell_w:.1f}" y="{cur_y:.1f}" width="{cell_w:.1f}" height="{row_h:.1f}" '
+                f'fill="{shades[idx]}" stroke="#FFFFFF" stroke-width="0.8"/>'
+            )
+        elems.append(
+            f'  <rect x="{x + pad_x:.1f}" y="{cur_y:.1f}" width="{inner_w:.1f}" height="{row_h:.1f}" rx="1.5" '
+            f'fill="none" stroke="{color}" stroke-width="1.05"/>'
+        )
+        cur_y += row_h + gap_y
+    return "\n".join(elems)
+
+
+def glyph_probability_bars(x: float, y: float, w: float, h: float, color: str = "#467652", **kw: Any) -> str:
+    """Next-token output probability vertical bar chart driven by exact probability array."""
+    probs = [float(p) for p in kw.get("probabilities", [0.62, 0.14, 0.08, 0.05, 0.02, 0.09])]
+    if not probs:
+        raise ValueError("probabilities cannot be empty")
+    hi_idx = int(kw.get("highlight_idx", probs.index(max(probs))))
+    soft_fill = kw.get("soft_fill", "#BBD8BE")
+    x0, y0, pw, ph = x + 6.0, y + 6.0, w - 12.0, h - 12.0
+    vmax = max(max(probs), 0.1)
+    n = len(probs)
+    step = pw / n
+    bw = step * 0.66
+    elems = [f'  <line x1="{x0:.1f}" y1="{y0+ph:.1f}" x2="{x0+pw:.1f}" y2="{y0+ph:.1f}" stroke="#64748B" stroke-width="1.15"/>']
+    for i, p in enumerate(probs):
+        bh = max(3.0, (p / vmax) * (ph - 2.0))
+        bx = x0 + i * step + (step - bw) / 2.0
+        fill = color if i == hi_idx else soft_fill
+        elems.append(
+            f'  <rect x="{bx:.1f}" y="{y0+ph-bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="1.8" '
+            f'fill="{fill}" stroke="{color}" stroke-width="1.0"/>'
+        )
+    return "\n".join(elems)
+
+
+def glyph_probability_table(x: float, y: float, w: float, h: float, color: str = "#467652", **kw: Any) -> str:
+    """Aligned candidate next-token probability table with highlighted top-1 row."""
+    tokens = list(kw.get("tokens", ["chat", "petit", "tapis", "chien", "<eos>", "other"]))
+    probs = [float(p) for p in kw.get("probabilities", [0.62, 0.14, 0.08, 0.05, 0.02, 0.09])]
+    if len(tokens) != len(probs) or not tokens:
+        raise ValueError("tokens and probabilities must have equal non-zero length")
+    hi_idx = int(kw.get("highlight_idx", probs.index(max(probs))))
+    hi_fill = kw.get("highlight_fill", "#DFEFE0")
+    ink = kw.get("ink", "#192230")
+    border = kw.get("border", "#B8C4D4")
+    font = kw.get("font", css_font_stack("cjk-sans"))
+    font_size = float(kw.get("font_size", 17.2))
+
+    pad_y = 6.0
+    row_h = (h - 2 * pad_y) / len(tokens)
+    elems = [
+        f'  <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="7.0" fill="#FFFFFF" stroke="{border}" stroke-width="1.2"/>'
+    ]
+    for i, (tok, p) in enumerate(zip(tokens, probs)):
+        ry = y + pad_y + i * row_h
+        is_hi = i == hi_idx
+        if is_hi:
+            elems.append(
+                f'  <rect x="{x+5.0:.1f}" y="{ry+1.5:.1f}" width="{w-10.0:.1f}" height="{row_h-3.0:.1f}" rx="4.0" '
+                f'fill="{hi_fill}" stroke="none"/>'
+            )
+        ty = ry + row_h * 0.68
+        wt = "700" if is_hi else "400"
+        col = "#1D4226" if is_hi else ink
+        elems.append(txt(x + 12.0, ty, str(tok), size=font_size, weight=wt, fill=col, anchor="start", font=font))
+        elems.append(txt(x + w - 12.0, ty, f"{p:.2f}", size=font_size, weight=wt, fill=col, anchor="end", font=font))
+    return "\n".join(elems)
+
+
+def glyph_recurrent_chain(x: float, y: float, w: float, h: float, color: str = "#7C8A9E", **kw: Any) -> str:
+    """RNN sequential state chain with step-by-step arrows and downward outputs."""
+    n = max(2, int(kw.get("n", 5)))
+    fill = kw.get("fill", "#ECEFF4")
+    arrow_col = kw.get("arrow_color", "#334155")
+    ellipsis_w = 18.0
+    avail_w = w - 16.0 - ellipsis_w
+    gap = min(20.0, avail_w * 0.08)
+    box = min(28.0, (avail_w - (n - 1) * gap) / n, h * 0.44)
+    total_w = n * box + (n - 1) * gap + ellipsis_w
+    x0 = x + (w - total_w) / 2.0
+    by = y + max(4.0, (h - box - 18.0) * 0.35)
+    mid_y = by + box / 2.0
+    elems = []
+    for i in range(n):
+        bx = x0 + i * (box + gap)
+        elems.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{box:.1f}" height="{box:.1f}" rx="4.0" fill="{fill}" stroke="{color}" stroke-width="1.35"/>')
+        cx = bx + box / 2.0
+        dy1, dy2 = by + box + 2.0, min(y + h - 3.0, by + box + 16.0)
+        elems.append(f'  <line x1="{cx:.1f}" y1="{dy1:.1f}" x2="{cx:.1f}" y2="{dy2-4.0:.1f}" stroke="{arrow_col}" stroke-width="1.25"/>')
+        elems.append(f'  <polygon points="{cx:.1f},{dy2:.1f} {cx-3.0:.1f},{dy2-5.0:.1f} {cx+3.0:.1f},{dy2-5.0:.1f}" fill="{arrow_col}"/>')
+        if i < n - 1:
+            ax1, ax2 = bx + box + 2.0, bx + box + gap - 2.0
+            elems.append(f'  <line x1="{ax1:.1f}" y1="{mid_y:.1f}" x2="{ax2-4.5:.1f}" y2="{mid_y:.1f}" stroke="{arrow_col}" stroke-width="1.35"/>')
+            elems.append(f'  <polygon points="{ax2:.1f},{mid_y:.1f} {ax2-5.2:.1f},{mid_y-3.2:.1f} {ax2-5.2:.1f},{mid_y+3.2:.1f}" fill="{arrow_col}"/>')
+    ex = x0 + n * box + (n - 1) * gap + 6.0
+    for k in range(3):
+        elems.append(f'  <circle cx="{ex + k * 5.0:.1f}" cy="{mid_y:.1f}" r="1.6" fill="{arrow_col}"/>')
+    return "\n".join(elems)
+
+
+def glyph_parallel_attention(x: float, y: float, w: float, h: float, color: str = "#315E9B", **kw: Any) -> str:
+    """Transformer parallel all-to-all attention arcs over token representations."""
+    n = max(3, int(kw.get("n", 6)))
+    fill = kw.get("fill", "#DCE8F7")
+    connections = kw.get("connections")
+    ellipsis_w = 18.0
+    avail_w = w - 16.0 - ellipsis_w
+    gap = min(22.0, avail_w * 0.085)
+    box = min(28.0, (avail_w - (n - 1) * gap) / n, h * 0.36)
+    total_w = n * box + (n - 1) * gap + ellipsis_w
+    x0 = x + (w - total_w) / 2.0
+    by = y + h - box - 4.0
+    arc_top = y + 4.0
+    max_arc_h = max(14.0, by - arc_top - 2.0)
+
+    centers = [x0 + i * (box + gap) + box / 2.0 for i in range(n)]
+    pairs = list(connections) if connections is not None else [(i, j) for i in range(n) for j in range(i + 1, n)]
+    elems = []
+    for i, j in pairs:
+        if 0 <= i < n and 0 <= j < n and i != j:
+            cx1, cx2 = centers[i], centers[j]
+            span = abs(j - i)
+            arch = max_arc_h * (0.34 + 0.66 * (span / max(1, n - 1)))
+            ctrl_y = by - arch * 1.45
+            op = 0.88 if span >= n - 2 else (0.58 if span >= 2 else 0.44)
+            sw = 1.35 if span >= n - 2 else 1.05
+            elems.append(
+                f'  <path d="M {cx1:.1f},{by:.1f} Q {(cx1+cx2)/2.0:.1f},{ctrl_y:.1f} {cx2:.1f},{by:.1f}" '
+                f'fill="none" stroke="{color}" stroke-width="{sw:.2f}" stroke-opacity="{op:.2f}"/>'
+            )
+    for i in range(n):
+        bx = x0 + i * (box + gap)
+        elems.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{box:.1f}" height="{box:.1f}" rx="4.0" fill="{fill}" stroke="{color}" stroke-width="1.4"/>')
+    ex = x0 + n * box + (n - 1) * gap + 6.0
+    for k in range(3):
+        elems.append(f'  <circle cx="{ex + k * 5.0:.1f}" cy="{by + box / 2.0:.1f}" r="1.6" fill="{color}"/>')
+    return "\n".join(elems)
+
+
+EXPLAINER_GLYPHS: frozenset[str] = frozenset(
+    {
+        "position_encoding",
+        "qkv_projection",
+        "causal_attention",
+        "cross_attention",
+        "mlp_network",
+        "embedding_memory",
+        "probability_bars",
+        "probability_table",
+        "recurrent_chain",
+        "parallel_attention",
+    }
+)
+
+
 GLYPH_REGISTRY: dict[str, Callable[..., str]] = {
     "waveform": glyph_waveform,
     "sliding_window": glyph_sliding_window,
@@ -515,6 +891,16 @@ GLYPH_REGISTRY: dict[str, Callable[..., str]] = {
     "gate_switch": glyph_gate_switch,
     "branch_merge": glyph_branch_merge,
     "check_cross": glyph_check_cross,
+    "position_encoding": glyph_position_encoding,
+    "qkv_projection": glyph_qkv_projection,
+    "causal_attention": glyph_causal_attention,
+    "cross_attention": glyph_cross_attention,
+    "mlp_network": glyph_mlp_network,
+    "embedding_memory": glyph_embedding_memory,
+    "probability_bars": glyph_probability_bars,
+    "probability_table": glyph_probability_table,
+    "recurrent_chain": glyph_recurrent_chain,
+    "parallel_attention": glyph_parallel_attention,
 }
 
 

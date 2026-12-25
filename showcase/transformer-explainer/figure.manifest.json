@@ -1,0 +1,58 @@
+{
+  "engine": "FigCraft 2.1 ExplainerFigure",
+  "layout": "encoder-decoder",
+  "theme": "editorial",
+  "width_mm": 180.0,
+  "topology": {
+    "ok": true,
+    "layout": "encoder-decoder",
+    "node_count": 20,
+    "edge_count": 25,
+    "issues": []
+  },
+  "lint": {
+    "ok": true,
+    "pure_vector": true,
+    "dimensions": {
+      "width": 1440.0,
+      "height": 1010.0,
+      "width_mm": 180.0
+    },
+    "min_print_font_pt": 6.09,
+    "min_body_print_font_pt": 6.09,
+    "errors": [],
+    "warnings": []
+  },
+  "export": {
+    "backend": "cairosvg",
+    "pdf": {
+      "file": "figure.pdf",
+      "bytes": 38326,
+      "target_width_mm": 180.0
+    },
+    "png": {
+      "file": "preview.png",
+      "bytes": 494619,
+      "width_px": 2880,
+      "height_px": 2020,
+      "scale": 2.0
+    },
+    "notes": []
+  },
+  "browser_pages": [],
+  "visual_review": "pending",
+  "files": [
+    "figure.svg",
+    "figure.pdf",
+    "preview.png",
+    "attention_sketchnote.svg",
+    "attention_sketchnote.png"
+  ],
+  "companion_sketchnote": {
+    "layout": "mechanism-flow",
+    "theme": "sketchnote",
+    "topo_ok": true,
+    "lint_ok": true,
+    "min_print_font_pt": 6.09
+  }
+}

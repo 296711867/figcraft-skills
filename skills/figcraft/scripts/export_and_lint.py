@@ -49,7 +49,13 @@ def extract_svg_dims(root: ET.Element) -> tuple[float | None, float | None]:
     return w, h
 
 
-def lint_svg(svg_text: str, *, width_mm: float = 180.0, strict_pure_vector: bool = False) -> dict[str, Any]:
+def lint_svg(
+    svg_text: str,
+    *,
+    width_mm: float = 180.0,
+    strict_pure_vector: bool = False,
+    strict_font_floor: bool = False,
+) -> dict[str, Any]:
     """Run static checks SVG001–SVG012 against an SVG string."""
     errors: list[dict[str, str]] = []
     warnings: list[dict[str, str]] = []
@@ -107,8 +113,47 @@ def lint_svg(svg_text: str, *, width_mm: float = 180.0, strict_pure_vector: bool
         m_fs = re.search(r"font-size\s*:\s*([\d.]+\s*(?:px|pt|mm|cm|in|)?)", st_attr)
         return parse_length(m_fs.group(1)) if m_fs else None
 
-    for el in root.iter():
+    def _transform_scale_factor(transform_str: str) -> tuple[float, bool]:
+        """Parse SVG transform chain into effective minimum scale factor (factor, fully_parsed)."""
+        if not transform_str.strip():
+            return 1.0, True
+        factor = 1.0
+        pos = 0
+        for m in re.finditer(r"([a-zA-Z]+)\s*\(([^)]*)\)", transform_str):
+            if transform_str[pos : m.start()].strip(", \t\r\n"):
+                return factor, False
+            pos = m.end()
+            fn = m.group(1).lower()
+            nums = [float(x) for x in re.split(r"[\s,]+", m.group(2).strip()) if x]
+            if fn == "scale":
+                if len(nums) == 1:
+                    factor *= abs(nums[0])
+                elif len(nums) >= 2:
+                    factor *= min(abs(nums[0]), abs(nums[1]))
+                else:
+                    return factor, False
+            elif fn == "matrix" and len(nums) == 6:
+                a, b, c, d = nums[0], nums[1], nums[2], nums[3]
+                sx = (a * a + b * b) ** 0.5
+                sy = (c * c + d * d) ** 0.5
+                factor *= min(sx, sy)
+            elif fn in ("translate", "rotate"):
+                continue
+            else:
+                return factor, False
+        if transform_str[pos:].strip(", \t\r\n"):
+            return factor, False
+        return factor, True
+
+    def _walk(el: ET.Element, inherited_fs: float | None, acc_scale: float, scale_known: bool) -> None:
+        nonlocal has_raster, min_font_pt, min_body_pt
         tag = el.tag.split("}")[-1]
+        local_fs = _extract_font_size(el)
+        cur_fs = local_fs if local_fs is not None else inherited_fs
+        tf_factor, tf_ok = _transform_scale_factor(el.attrib.get("transform", ""))
+        cur_scale = acc_scale * tf_factor
+        cur_scale_known = scale_known and tf_ok
+
         eid = el.attrib.get("id")
         if eid:
             if eid in ids:
@@ -166,31 +211,45 @@ def lint_svg(svg_text: str, *, width_mm: float = 180.0, strict_pure_vector: bool
             if re.search(r"\\(?:frac|mathbb|mathcal|alpha|beta|theta|tau|sum|int)\b", txt_full) or "_{" in txt_full or "^{" in txt_full:
                 err("SVG004", f"Raw LaTeX markup leaked into visible SVG text: {txt_full[:50]!r}")
 
-            # SVG011: Printed font-size floor (body text >= 6.0 pt; sub/superscripts >= 4.8 pt)
-            if w:
+            # SVG011: Printed font-size floor (accounts for inherited font-size & ancestor scale transforms!)
+            if w and txt_full.strip():
                 is_script = el.attrib.get("data-math-role") in ("sub", "sup")
-                floor_pt = 4.8 if is_script else 6.0
-                fs = _extract_font_size(el)
-                if fs:
-                    pt = scale.svg_to_pt(fs)
+                floor_pt = 6.0 if strict_font_floor else (4.8 if is_script else 6.0)
+                if not cur_scale_known and strict_font_floor:
+                    err("SVG011", f"Text {txt_full[:25]!r} has unresolvable ancestor transform under strict font floor.")
+                if cur_fs is None:
+                    if strict_font_floor:
+                        err("SVG011", f"Text {txt_full[:25]!r} has no explicit or inherited font-size under strict font floor.")
+                else:
+                    eff_fs = cur_fs * cur_scale
+                    pt = scale.svg_to_pt(eff_fs)
                     if min_font_pt is None or pt < min_font_pt:
                         min_font_pt = pt
                     if not is_script and (min_body_pt is None or pt < min_body_pt):
                         min_body_pt = pt
                     if pt < floor_pt:
-                        warn("SVG011", f"Text {txt_full[:25]!r} renders at {pt:.2f} pt when printed at {width_mm:.0f} mm (<{floor_pt:.1f} pt).")
+                        msg = f"Text {txt_full[:25]!r} renders at {pt:.2f} pt when printed at {width_mm:.0f} mm (<{floor_pt:.1f} pt)."
+                        if strict_font_floor:
+                            err("SVG011", msg)
+                        else:
+                            warn("SVG011", msg)
                 for child in el:
                     if child.tag.split("}")[-1] == "tspan":
-                        cfs = _extract_font_size(child)
-                        if cfs:
-                            cpt = scale.svg_to_pt(cfs)
+                        cfs = _extract_font_size(child) or cur_fs
+                        if cfs is not None:
+                            cpt = scale.svg_to_pt(cfs * cur_scale)
                             if min_font_pt is None or cpt < min_font_pt:
                                 min_font_pt = cpt
-                            if cpt < 4.8:
-                                warn("SVG011", f"<tspan> {(''.join(child.itertext()))[:25]!r} renders at {cpt:.2f} pt (<4.8 pt).")
+                            c_floor = 6.0 if strict_font_floor else 4.8
+                            if cpt < c_floor:
+                                msg = f"<tspan> {(''.join(child.itertext()))[:25]!r} renders at {cpt:.2f} pt (<{c_floor:.1f} pt)."
+                                if strict_font_floor:
+                                    err("SVG011", msg)
+                                else:
+                                    warn("SVG011", msg)
 
             # SVG012: Text anchor coordinate within viewBox sanity check
-            if w and h:
+            if w and h and abs(cur_scale - 1.0) < 1e-6 and not el.attrib.get("transform"):
                 tx = parse_length(el.attrib.get("x"))
                 ty = parse_length(el.attrib.get("y"))
                 if tx is not None and (tx < vb_min_x - 2 or tx > vb_min_x + w + 2):
@@ -198,8 +257,8 @@ def lint_svg(svg_text: str, *, width_mm: float = 180.0, strict_pure_vector: bool
                 if ty is not None and (ty < vb_min_y - 2 or ty > vb_min_y + h + 2):
                     warn("SVG012", f"Text {txt_full[:25]!r} y={ty:.1f} falls outside viewBox height.")
 
-        # SVG006: Basic negative/overflow coordinate guard on rects (respecting viewBox min-x/min-y)
-        if tag == "rect" and w and h:
+        # SVG006: Basic negative/overflow coordinate guard on untransformed rects (respecting viewBox min-x/min-y)
+        if tag == "rect" and w and h and abs(cur_scale - 1.0) < 1e-6 and not el.attrib.get("transform"):
             rx = parse_length(el.attrib.get("x", "0"))
             ry = parse_length(el.attrib.get("y", "0"))
             rw = parse_length(el.attrib.get("width", "0"))
@@ -207,6 +266,11 @@ def lint_svg(svg_text: str, *, width_mm: float = 180.0, strict_pure_vector: bool
             if rx is not None and ry is not None and rw is not None and rh is not None:
                 if rx < vb_min_x - 2 or ry < vb_min_y - 2 or (rx + rw) > vb_min_x + w + 2 or (ry + rh) > vb_min_y + h + 2:
                     warn("SVG006", f"<rect x={rx:.1f} y={ry:.1f} w={rw:.1f} h={rh:.1f}> extends outside {w:.0f}x{h:.0f} viewBox.")
+
+        for child in el:
+            _walk(child, cur_fs, cur_scale, cur_scale_known)
+
+    _walk(root, None, 1.0, True)
 
     if dup_ids:
         err("SVG002", f"Duplicate element IDs: {sorted(set(dup_ids))}")
@@ -336,6 +400,7 @@ def main() -> int:
     ap.add_argument("--scale", type=float, default=2.5, help="PNG preview scale (default 2.5)")
     ap.add_argument("--dpi", type=int, default=None, help="Target print DPI (computes exact pixel width from --width-mm)")
     ap.add_argument("--strict-vector", action="store_true", help="Fail lint if embedded raster <image> exists")
+    ap.add_argument("--strict-font-floor", action="store_true", help="Fail lint if ANY visible text renders below 6.0 pt at --width-mm")
     ap.add_argument("--browser-pages", action="store_true", help="Also emit inline-HTML pages for browser screenshot fallback")
     ap.add_argument("--lint-only", action="store_true", help="Only run static lint without exporting PDF/PNG")
     ap.add_argument("--copy-pdf-to", type=Path, help="Optional extra destination for PDF (e.g., LaTeX figs/)")
@@ -343,7 +408,12 @@ def main() -> int:
     args = ap.parse_args()
 
     svg_text = args.svg.read_text(encoding="utf-8")
-    lint_rep = lint_svg(svg_text, width_mm=args.width_mm, strict_pure_vector=args.strict_vector)
+    lint_rep = lint_svg(
+        svg_text,
+        width_mm=args.width_mm,
+        strict_pure_vector=args.strict_vector,
+        strict_font_floor=args.strict_font_floor,
+    )
     for item in lint_rep["errors"]:
         print(f"[ERR  {item['code']}] {item['message']}")
     for item in lint_rep["warnings"]:

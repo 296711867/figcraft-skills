@@ -58,6 +58,27 @@ def _extract_expected_topology(spec: dict[str, Any]) -> tuple[list[dict[str, Any
     nodes: list[dict[str, Any]] = []
     edges: list[dict[str, Any]] = []
 
+    if spec.get("type") == "explainer":
+        import explainer_kit
+
+        resolved = explainer_kit.ExplainerFigure.from_spec(spec).resolve_topology()
+        for nid in resolved["nodes"]:
+            nodes.append({"id": nid, "status": "unverified", "evidence": DEFAULT_PENDING})
+        for ed in resolved["edges"]:
+            edges.append(
+                {
+                    "id": ed["id"],
+                    "from": ed["from"],
+                    "from_port": ed.get("from_port", "out"),
+                    "to": ed["to"],
+                    "to_port": ed.get("to_port", "in"),
+                    "kind": ed.get("kind", "flow"),
+                    "status": "unverified",
+                    "evidence": DEFAULT_PENDING,
+                }
+            )
+        return nodes, edges, "explainer"
+
     if spec.get("stages"):
         import sci_arch_kit
 
@@ -231,9 +252,13 @@ def validate_audit(audit_path: Path, image_path: Path, spec_path: Path | None = 
         if resolved_spec_path:
             try:
                 spec_obj = json.loads(resolved_spec_path.read_text(encoding="utf-8-sig"))
-                exp_nodes, exp_edges, _ = _extract_expected_topology(spec_obj)
+                exp_nodes, exp_edges, exp_kind = _extract_expected_topology(spec_obj)
             except Exception as exc:
                 return 2, [f"Failed to parse bound spec {resolved_spec_path.name}: {exc}"]
+
+            rec_kind = str(record.get("figure_kind", "")).strip()
+            if rec_kind != exp_kind:
+                errors.append(f"Audit figure_kind mismatch: recorded {rec_kind!r}, spec resolved {exp_kind!r}.")
 
             exp_node_ids = [n["id"] for n in exp_nodes]
             missing_nodes = sorted(set(exp_node_ids) - set(act_node_ids))
@@ -243,10 +268,43 @@ def validate_audit(audit_path: Path, image_path: Path, spec_path: Path | None = 
             if extra_nodes:
                 errors.append(f"Audit contains unexpected/fabricated node(s): {extra_nodes}")
 
-            exp_edge_pairs = sorted((e["from"], e["to"]) for e in exp_edges)
-            act_edge_pairs = sorted((e.get("from", ""), e.get("to", "")) for e in rec_edges if isinstance(e, dict))
-            if act_edge_pairs != exp_edge_pairs:
-                errors.append(f"Audit edge coverage mismatch: expected {len(exp_edge_pairs)} edges, got {len(act_edge_pairs)}.")
+            has_ports = any("from_port" in e or "to_port" in e for e in exp_edges)
+            if has_ports:
+                exp_sigs = sorted(
+                    (
+                        e["id"],
+                        e["from"],
+                        e.get("from_port", "out"),
+                        e["to"],
+                        e.get("to_port", "in"),
+                        e.get("kind", "flow"),
+                    )
+                    for e in exp_edges
+                )
+                act_sigs = sorted(
+                    (
+                        e.get("id", ""),
+                        e.get("from", ""),
+                        e.get("from_port", "out"),
+                        e.get("to", ""),
+                        e.get("to_port", "in"),
+                        e.get("kind", "flow"),
+                    )
+                    for e in rec_edges
+                    if isinstance(e, dict)
+                )
+                if act_sigs != exp_sigs:
+                    missing_e = sorted(set(exp_sigs) - set(act_sigs))
+                    extra_e = sorted(set(act_sigs) - set(exp_sigs))
+                    errors.append(
+                        f"Audit port-aware edge mismatch (expected {len(exp_sigs)}, got {len(act_sigs)}; "
+                        f"missing={missing_e[:3]}, extra={extra_e[:3]})."
+                    )
+            else:
+                exp_edge_pairs = sorted((e["from"], e["to"]) for e in exp_edges)
+                act_edge_pairs = sorted((e.get("from", ""), e.get("to", "")) for e in rec_edges if isinstance(e, dict))
+                if act_edge_pairs != exp_edge_pairs:
+                    errors.append(f"Audit edge coverage mismatch: expected {len(exp_edge_pairs)} edges, got {len(act_edge_pairs)}.")
 
     if errors:
         return 2, errors
@@ -282,6 +340,8 @@ def validate_audit(audit_path: Path, image_path: Path, spec_path: Path | None = 
     verdict = str(record.get("verdict", "")).upper()
     inspector = str(record.get("visual_inspector", "")).strip()
     if verdict == "PASS":
+        if not recorded_spec_sha or resolved_spec_path is None:
+            return 2, ["Contradictory audit: PASS requires a bound spec file and spec_sha256."]
         if not rec_nodes:
             return 2, ["Contradictory audit: cannot certify PASS with zero audited nodes/panels."]
         if not inspector or inspector.lower() in ("unassigned", "none", "unknown"):
@@ -319,7 +379,7 @@ def main() -> int:
     if args.cmd == "init":
         rec = init_audit(args.spec, args.image, revision=args.revision, clean_metadata=args.clean_metadata)
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        args.out.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"[INIT] Saved {args.out} (verdict=UNVERIFIED, nodes={len(rec['nodes'])}, edges={len(rec['edges'])})")
         return 0
 

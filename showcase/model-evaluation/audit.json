@@ -5,7 +5,7 @@
   "image_file": "preview.png",
   "image_sha256": "661b848bee39ead59d7a673881d0102872d67cf6f9ba09f2830174314508cb89",
   "spec_file": "spec.json",
-  "spec_sha256": "b386c3f9a99ca94c4690f908ccfcd52652bb1f1fddf5ec44a33e56c1892aee76",
+  "spec_sha256": "bf607ee10ab91daf69205cb3d3ce4e3b28de345ed3976cde936354b566a335a2",
   "visual_inspector": "Antigravity + GLM-5.3-Flash + GPT-6.3-Astra",
   "topology_four_questions": {
     "q1_port_to_port_arrows": {

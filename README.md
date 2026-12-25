@@ -18,11 +18,19 @@
 FigCraft 把整套科研出图流程收拢为**唯一一个自包含技能 `figcraft`**。装好后直接用自然语言把论文、数据表或参考截图发给 AI，它会自动选路线并写出可编辑图源，再导出矢量 PDF 和高清 PNG，最后对照渲染图把关。
 
 <p align="center">
-  <img src="showcase/sci-risk-pipeline/preview.png" alt="FigCraft 2.0 SCI 方法架构图样图（莫兰迪白底纯矢量）" width="100%">
+  <img src="showcase/transformer-explainer/preview.png" alt="FigCraft 2.1 纯矢量论文机制图解（Transformer Editorial Mechanism Explainer）" width="100%">
 </p>
 
 <p align="center">
-  <sub><b>旗舰样图 01：SCI 方法架构图（bookend-12 莫兰迪白底纯矢量）</b> · <a href="showcase/sci-risk-pipeline/figure.svg">可编辑 SVG</a> · <a href="showcase/sci-risk-pipeline/figure.pdf">矢量 PDF</a> · <a href="showcase/sci-risk-pipeline/generate.py">生成源码</a> · <a href="showcase/sci-risk-pipeline/audit.json">验收记录</a></sub>
+  <sub><b>旗舰样图 01：30 秒看懂论文机制图解（Editorial Explainer 纯矢量 · 180 mm PDF）</b> · <a href="showcase/transformer-explainer/figure.svg">可编辑 SVG</a> · <a href="showcase/transformer-explainer/figure.pdf">矢量 PDF</a> · <a href="showcase/transformer-explainer/generate.py">复现源码</a> · <a href="showcase/transformer-explainer/audit.json">端口级验收账本</a></sub>
+</p>
+
+<p align="center">
+  <img src="showcase/sci-risk-pipeline/preview.png" alt="FigCraft 2.1 SCI 方法架构图样图（莫兰迪白底纯矢量）" width="100%">
+</p>
+
+<p align="center">
+  <sub><b>旗舰样图 02：SCI 投稿方法架构图（bookend-12 莫兰迪白底纯矢量）</b> · <a href="showcase/sci-risk-pipeline/figure.svg">可编辑 SVG</a> · <a href="showcase/sci-risk-pipeline/figure.pdf">矢量 PDF</a> · <a href="showcase/sci-risk-pipeline/generate.py">生成源码</a> · <a href="showcase/sci-risk-pipeline/audit.json">验收记录</a></sub>
 </p>
 
 ---
@@ -46,12 +54,17 @@ npx skills add 296711867/figcraft-skills
 ```
 
 ```text
+读完这篇论文后，给我画一张 30 秒就能看懂的纯矢量机制总览图（Editorial Explainer 风格），
+用具体例子跑通输入到输出，带注意力热力图、残差连接和核心对比条，导出可编辑 SVG 和 180 mm 矢量 PDF。
+```
+
+```text
 用这份冻结 CSV 画出 ROC、PR、校准曲线和混淆矩阵四联图，莫兰迪配色，导出 180 mm 600 dpi 的矢量 PDF 和 PNG。
 ```
 
 ### 暂时不想安装？复制提示词马上用
 
-直接打开 [prompts/quick-start.md](prompts/quick-start.md) 复制整段提示词发给任意 AI，零配置就能体验同款制图与自查规范。[prompts/](prompts/README.md) 目录里也备好了各场景专项提示词。
+直接打开 [prompts/quick-start.md](prompts/quick-start.md) 或 [prompts/visual-explainer.md](prompts/visual-explainer.md) 复制整段提示词发给任意 AI，零配置就能体验同款制图与自查规范。[prompts/](prompts/README.md) 目录里也备好了各场景专项提示词。
 
 ---
 
@@ -59,11 +72,12 @@ npx skills add 296711867/figcraft-skills
 
 | 手里的材料 | 自动匹配的路线 | 最终拿到什么 |
 |---|---|---|
-| 论文方法章节或模型代码 | **SCI 方法架构图** | 莫兰迪白底纯矢量 SVG 与 PDF（附 2.5× 预览），配 26 种科学微图元与印刷字号换算 |
+| 论文全文、方法章节或 arXiv 链接 | **论文机制图解与图单规划** | 30 秒看懂的纯矢量 Editorial Explainer 或温暖手抄报 Sketchnote，支持 1–10 张系列规划、具体运行例句与实时公式计算 |
+| 投稿正文方法描述或模型代码 | **SCI 投稿方法架构图** | 莫兰迪白底纯矢量 SVG 与 PDF（附 2.5× 预览），无冗余顶底横幅，内置 36 种科学微图元与印刷字号换算 |
 | CSV 或 JSON 实验结果 | **科研统计与数据保真重绘** | 20 类出版级统计模板，四套配色可选，默认去掉冗余顶标题并记录 SHA-256 来源 |
+| 组会、答辩或分享材料 | **16:9 汇报幻灯片导演与合成** | 四套视觉风格与真实论文图表溯源挂载，`merge_deck.py` 保持比例不拉伸、白底不发黑并保留矢量 PDF 页 |
 | 开源项目或系统源码 | **软件与多智能体架构图** | 核对真实代码关系，同一份声明支持五套皮肤一键切换，针对六类常见碰撞做布局避让与检查 |
-| 模糊截图或旧论文插图 | **位图几何探测复刻** | 程序提取盒边界与主色，按原坐标还原清晰矢量图 |
-| Mermaid 或 draw.io / Excalidraw | **离线提取与论文重排** | 剥离草图杂乱布局，保留节点与关系并按出版规范重绘 |
+| 模糊截图、Mermaid 或 draw.io | **参考图复刻与离线导入重绘** | 几何探测提取盒边界与主色，或剥离草图杂乱布局并按出版规范重排为清晰矢量图 |
 
 除了上面的核心工具，技能内部还打包了 **45 类通用图型布局规范**（覆盖时序、状态机、ER、桑基与甘特等常见结构）和 **20 类可直接运行的 Python 科研模板**，完整清单见 [65 类图型索引](skills/figcraft/references/chart-catalog.md)。
 
@@ -73,7 +87,19 @@ npx skills add 296711867/figcraft-skills
 
 仓库里的展示图全部由本库脚本直接生成，附带源码与验收账本，本地安装后可以原样复现。
 
-### 样图 02：四联模型评估图（180 mm · 600 dpi · 纯矢量）
+### 样图 03：温暖手抄报风分步机制推导（Sketchnote 纯矢量 · 实时数学验证）
+
+针对组会导读和课程讲解，`explainer_kit.py` 还支持 `mechanism-flow` 布局与明亮浅米白 `sketchnote` 色板。图中每一格点积分数和 Softmax 权重均由输入矩阵实时算出并校验行和为 1，既有手记的亲和感，又彻底避免 AI 生图的算错数、拼错词和模糊像素。
+
+<p align="center">
+  <img src="showcase/transformer-explainer/attention_sketchnote.png" alt="FigCraft 2.1 温暖手抄报风自注意力分步计算纯矢量图" width="96%">
+</p>
+
+<p align="center">
+  <sub><a href="showcase/transformer-explainer/attention_sketchnote.svg">可编辑 SVG</a> · <a href="skills/figcraft/examples/specs/attention-mechanism.json">实时计算规格 JSON</a></sub>
+</p>
+
+### 样图 04：四联模型评估图（180 mm · 600 dpi · 纯矢量）
 
 四个子图全部读取同一份冻结预测表 `showcase/model-evaluation/data/predictions.json`。混淆矩阵改用矢量矩形和矢量色条绘制，SVG 与 PDF 均无内嵌位图。单图默认隐藏顶部冗余大标题，把说明留给论文图注。
 
@@ -85,7 +111,7 @@ npx skills add 296711867/figcraft-skills
   <sub><a href="showcase/model-evaluation/figure.svg">可编辑 SVG</a> · <a href="showcase/model-evaluation/figure.pdf">矢量 PDF</a> · <a href="showcase/model-evaluation/generate.py">复现脚本</a> · <a href="showcase/model-evaluation/data/predictions.json">冻结数据（合成演示）</a></sub>
 </p>
 
-### 样图 03：多智能体协作架构（一套图源，五套风格换肤）
+### 样图 05：多智能体协作架构（一套图源，五套风格换肤）
 
 几何坐标、节点文案与视觉皮肤完全分离。只改一个 `--style` 参数，同一张架构图就能切出粉彩卡片（`pastel`）、论文白底（`academic`）、科研莫兰迪（`morandi`），以及面向汇报的 `web` 与深色 `tech` 皮肤，无需重调任何连线。
 
@@ -121,12 +147,12 @@ npx skills add 296711867/figcraft-skills
 
 1. **印刷尺寸反推字号**
    画布上的字号直接按目标印刷宽度（89 mm 单栏或 180 mm 双栏）反算真实磅值，避免屏幕看着清楚、插进论文却小到糊成一团。
-2. **书挡对称标题与真实科学图元**
-   SCI 四阶段架构图把 `(a)(b)` 标题放顶部、`(c)(d)` 标题放底部，中间跨阶段折线直接连入目标端口，绝不压住标题文字。子框内部直接调用 26 种科学微图元，告别清一色文字方框。
+2. **投稿与图解各守边界，36 种微图元开箱即用**
+   SCI 投稿图沿用书挡对称标题和莫兰迪白底规范，彻底去掉宣传式横幅；面向陌生读者的机制图解采用语义色板、具体运行例句与残差汇合端口，两套路线共享 36 种参数化矢量微图元（如正弦位置编码、下三角因果掩码与多层感知机，以及交叉注意力和概率柱表），告别空心文字框。
 3. **跨平台数学排版避免乱码**
-   自带 `math_line()` 显式上下标排版与 CairoSVG 静态体检，自动拦截居中 `<tspan>` 错位、原始 LaTeX 符号泄漏以及过小字号和外链字体。
-4. **机器检查加视觉验收闭环**
-   每张图都绑定 `RenderAudit v2`（`audit_figure.py`）的 SHA-256 校验账本。图源或成品只要改过一个像素，旧验收记录就会自动失效。交付前必须按拓扑四连问实际看图，未目检绝不伪造通过。
+   自带 `math_line()` 显式上下标排版与 CairoSVG 静态体检，自动拦截居中 `<tspan>` 错位和原始 LaTeX 符号泄漏，也检查外链字体和印刷字号下限（加 `--strict-font-floor` 后任何可见文字均须 ≥ 6 pt）。
+4. **机器检查加端口级视觉验收闭环**
+   每张图都绑定 `RenderAudit v2`（`audit_figure.py`）的 SHA-256 校验账本，支持到端口级别的连线核验（如区分 Cross-Attention 的 `Q / K / V` 端口与每条残差旁路）。图源或成品只要改过一个像素，旧验收记录就会自动失效。
 
 ---
 
@@ -141,6 +167,10 @@ python skills/figcraft/scripts/doctor.py
 # 查看 65 类图型清单
 python skills/figcraft/scripts/render.py --list
 
+# 生成 30 秒看懂的纯矢量论文机制图解（Editorial / Sketchnote）
+python skills/figcraft/scripts/explainer_kit.py --self-test --layout encoder-decoder --out figure-output/transformer
+python skills/figcraft/scripts/explainer_kit.py --self-test --layout mechanism-flow --theme sketchnote --out figure-output/attention
+
 # 生成 SCI 架构图示例（导出 SVG + PDF + 2.5x PNG + 静态体检）
 python skills/figcraft/scripts/sci_arch_kit.py --self-test --out figure-output/sci-demo
 
@@ -149,6 +179,9 @@ python skills/figcraft/scripts/render.py --spec skills/figcraft/examples/specs/r
 
 # 同一图源一键输出五套系统架构皮肤
 python skills/figcraft/scripts/system_arch.py --self-test --style all --out figure-output/sys-demo
+
+# 将多张成品图安全合成为 16:9 PPTX 与矢量保真 PDF
+python skills/figcraft/scripts/merge_deck.py figure-output/deck --fit contain --format pptx,pdf
 
 # 生成离线可搜索 65 类画廊
 python skills/figcraft/scripts/gallery.py --render-demos --out figure-output/gallery.html
@@ -168,11 +201,11 @@ figcraft-skills/
 │   ├── SKILL.md              # 统一入口与自然语言路由
 │   ├── agents/openai.yaml    # 客户端展示元数据
 │   ├── assets/catalog.json   # 65 类图型单一事实源
-│   ├── references/           # 按需加载的五条路线规范与 45 类布局指导
-│   ├── scripts/              # 核心绘图引擎、Linter、RenderAudit 与导入器
-│   └── examples/specs/       # 20 类统计模板与 3 份架构示例 JSON
+│   ├── references/           # 按需加载的路线规范（含机制图解、图单规划与幻灯片导演）与 45 类布局指导
+│   ├── scripts/              # 核心绘图引擎、Explainer、Deck 合成器、Linter、RenderAudit 与导入器
+│   └── examples/specs/       # 20 类统计模板与 5 份架构/机制图解示例 JSON
 ├── prompts/                  # 零安装复制即用提示词（中英文）
-├── showcase/                 # 三张旗舰样图及历史对比案例（全部可复现）
+├── showcase/                 # 四组旗舰样图（含机制图解与手抄报样张）及历史对比案例（全部可复现）
 ├── docs/                     # 安装指南、v2 迁移说明与验收矩阵
 └── tools/                    # 单技能分发校验与全仓断链检查
 ```

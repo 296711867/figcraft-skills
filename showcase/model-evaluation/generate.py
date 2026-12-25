@@ -90,7 +90,7 @@ def main() -> int:
         },
     }
     spec_out = HERE / "spec.json"
-    spec_out.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    spec_out.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     rep = render.render(
         spec,
@@ -118,10 +118,10 @@ def main() -> int:
     rep["export_png_dpi"] = 600
     rep["export_png_pixels"] = [orig_w, orig_h]
     rep["preview_png"] = {"file": "preview.png", "width_px": pw, "height_px": ph, "note": "Downscaled web preview; regenerate 600 dpi PNG via generate.py"}
-    (HERE / "figure.manifest.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (HERE / "figure.manifest.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     rec = audit_figure.init_audit(spec_out, preview, revision="r1", clean_metadata=True)
-    (HERE / "audit.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (HERE / "audit.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(
         f"[Hero 02] pure_vector={rep['pure_vector']} clipping={len(rep['text_outside_canvas'])} "
         f"palette={rep['palette']} matrix={bench['proposed_confusion']}"
