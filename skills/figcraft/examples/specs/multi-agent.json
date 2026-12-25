@@ -1,0 +1,69 @@
+{
+  "title": "Multi-Agent Research Workspace",
+  "subtitle": "Example Architecture · Task Planning, Parallel Specialists, Shared Evidence & Independent Review Loop",
+  "canvas_w": 1220,
+  "feedback_gutter": true,
+  "bands": [
+    {
+      "title": "1 · Orchestration & Context",
+      "tag": "Single Entry · Fact Grounding",
+      "role": "blue",
+      "card_h": 76,
+      "nodes": [
+        {"id": "input", "title": "Research Inputs", "sub": "Paper Draft · Frozen CSV · Repo Source", "badge": "1"},
+        {"id": "planner", "title": "Lead Coordinator", "sub": "Route Selection · Evidence Lock · Task Split", "badge": "2"}
+      ]
+    },
+    {
+      "title": "2 · Parallel Specialist Workers",
+      "tag": "Isolated Read-Only / Focused Execution",
+      "role": "green",
+      "card_h": 92,
+      "nodes": [
+        {"id": "lit", "title": "Literature Audit", "sub": "DOI / CrossRef Check\nCitation Coverage", "role": "blue"},
+        {"id": "data", "title": "Data Analysis", "sub": "Frozen Table Load\nStatistical Metrics", "role": "green"},
+        {"id": "fig", "title": "FigCraft Engine", "sub": "Editable SVG / PDF\n600 dpi Export", "role": "orange"},
+        {"id": "prose", "title": "Narrative Polish", "sub": "Anti-Defensive Arc\nDe-AI Hygiene", "role": "purple"}
+      ]
+    },
+    {
+      "title": "3 · Shared Evidence & Verification",
+      "tag": "Deterministic Gate · Zero Fabricated PASS",
+      "role": "amber",
+      "card_h": 82,
+      "nodes": [
+        {"id": "store", "title": "Artifact & Provenance Store", "sub": "Spec JSON · SHA-256 · Source Scripts", "badge": "3"},
+        {"id": "lint", "title": "Automated Linter", "sub": "Topology · Font · Contrast · Tiling", "badge": "4"},
+        {"id": "judge", "title": "Independent Visual Judge", "sub": "RenderAudit v2 · Pixel Inspection", "badge": "5"}
+      ]
+    },
+    {
+      "title": "4 · Publication Delivery",
+      "tag": "Editable Source + Print Artifacts",
+      "role": "purple",
+      "card_h": 74,
+      "nodes": [
+        {"id": "pkg", "title": "Reproducible Deliverable Bundle", "sub": "Editable SVG · Vector PDF · High-DPI PNG · Audit Ledger", "badge": "6"}
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "input", "to": "planner", "label": "Grounded Materials"},
+    {"from": "planner", "to": "lit"},
+    {"from": "planner", "to": "data"},
+    {"from": "planner", "to": "fig", "label": "Dispatch"},
+    {"from": "planner", "to": "prose"},
+    {"from": "lit", "to": "store"},
+    {"from": "data", "to": "store"},
+    {"from": "fig", "to": "store"},
+    {"from": "prose", "to": "store"},
+    {"from": "store", "to": "lint", "label": "Static Check"},
+    {"from": "lint", "to": "judge", "label": "Clean Render"},
+    {"from": "judge", "to": "pkg", "label": "PASS Verdict"},
+    {"from": "judge", "to": "planner", "kind": "feedback", "label": "FAIL → Fix"}
+  ],
+  "legend": [
+    {"style": "flow", "label": "Primary execution & artifact flow"},
+    {"style": "feedback", "label": "Iterative root-cause revision loop (on FAIL)"}
+  ]
+}

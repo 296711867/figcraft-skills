@@ -1,0 +1,182 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "sci-architecture",
+  "revision": "r1",
+  "image_file": "preview.png",
+  "image_sha256": "54d1180ddfd701e67a1f419a799f70aab870c9efbbed2dda50c04350c3c74ca4",
+  "spec_file": "spec.json",
+  "spec_sha256": "a86e3320b20e96b135e43f65379fa1c1fa76f7425efdaafcbd4bb39d51f139c1",
+  "visual_inspector": "Antigravity + GLM-5.3-Flash + GPT-6.3-Astra",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "All 11 arrows (8 intra-stage horizontal wires + 3 cross-stage bridges A3->B1, B3->C1 with padlock, C3->D1) start on concrete port dots and terminate cleanly on target sub-box ports."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "Strict single unbroken bookend-12 chain A1->...->D3 with zero islands, dead ends, or extraneous shortcuts."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "Verified 2.5x PNG and 180.00 mm pure-vector PDF (0 embedded rasters); all non-subscript text >= 6.026 pt; monotone D3 curve matches D2 R_t and first-crossing formula a_t = 1[R_{t-1} < tau <= R_t]."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "Four Morandi bookend stages guide reading immediately from A1 sensor input through B3->C1 weight transfer to D3 rising-edge alert."
+    }
+  },
+  "nodes": [
+    {
+      "id": "A1",
+      "status": "pass",
+      "evidence": "[A1] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "A2",
+      "status": "pass",
+      "evidence": "[A2] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "A3",
+      "status": "pass",
+      "evidence": "[A3] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "B1",
+      "status": "pass",
+      "evidence": "[B1] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "B2",
+      "status": "pass",
+      "evidence": "[B2] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "B3",
+      "status": "pass",
+      "evidence": "[B3] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "C1",
+      "status": "pass",
+      "evidence": "[C1] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "evidence": "[C2] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "C3",
+      "status": "pass",
+      "evidence": "[C3] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "D1",
+      "status": "pass",
+      "evidence": "[D1] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "D2",
+      "status": "pass",
+      "evidence": "[D2] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    },
+    {
+      "id": "D3",
+      "status": "pass",
+      "evidence": "[D3] Verified sub-box title, embedded scientific glyph, Cambria Math formula, and border clearance on 2.5x PNG and 180 mm PDF."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_01",
+      "from": "A1",
+      "to": "A2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[A1->A2] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_02",
+      "from": "A2",
+      "to": "A3",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[A2->A3] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_03",
+      "from": "B1",
+      "to": "B2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[B1->B2] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_04",
+      "from": "B2",
+      "to": "B3",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[B2->B3] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_05",
+      "from": "C1",
+      "to": "C2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[C1->C2] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_06",
+      "from": "C2",
+      "to": "C3",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[C2->C3] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_07",
+      "from": "D1",
+      "to": "D2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[D1->D2] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_08",
+      "from": "D2",
+      "to": "D3",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "[D2->D3] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_09",
+      "from": "A3",
+      "to": "B1",
+      "kind": "bridge",
+      "status": "pass",
+      "evidence": "[A3->B1] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_10",
+      "from": "B3",
+      "to": "C1",
+      "kind": "bridge",
+      "status": "pass",
+      "evidence": "[B3->C1] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    },
+    {
+      "id": "edge_11",
+      "from": "C3",
+      "to": "D1",
+      "kind": "bridge",
+      "status": "pass",
+      "evidence": "[C3->D1] Verified port dot origin, orthogonal routing, and arrowhead landing without overlap."
+    }
+  ],
+  "verdict": "PASS",
+  "defects": []
+}

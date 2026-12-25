@@ -1,0 +1,53 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "multi-panel",
+  "revision": "r1",
+  "image_file": "preview.png",
+  "image_sha256": "661b848bee39ead59d7a673881d0102872d67cf6f9ba09f2830174314508cb89",
+  "spec_file": "spec.json",
+  "spec_sha256": "b386c3f9a99ca94c4690f908ccfcd52652bb1f1fddf5ec44a33e56c1892aee76",
+  "visual_inspector": "Antigravity + GLM-5.3-Flash + GPT-6.3-Astra",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "N/A for statistical plots; all 4 panels align cleanly on a 2x2 grid with consistent axes and tick framing."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "All 4 panels (ROC, PR, Calibration, Confusion Matrix) independently recomputed and verified from the exact same frozen predictions.json (N=400, prevalence=0.35)."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "Verified 180.00 mm pure-vector PDF (0 embedded images, pure-vector confusion cells and colorbar), zero clipped text, readable legends and contrast."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "Clear visual hierarchy distinguishes Proposed vs Baseline A/B across discrimination, calibration, and confusion counts with explicit synthetic demo label."
+    }
+  },
+  "nodes": [
+    {
+      "id": "panel_a_roc",
+      "status": "pass",
+      "evidence": "[panel_a_roc] Verified panel curves/cells, metrics (AUC 0.995/0.946/0.865, AP 0.992/0.917/0.810, CM [[256,4],[8,132]]), axis labels, and legend placement."
+    },
+    {
+      "id": "panel_b_precision-recall",
+      "status": "pass",
+      "evidence": "[panel_b_precision-recall] Verified panel curves/cells, metrics (AUC 0.995/0.946/0.865, AP 0.992/0.917/0.810, CM [[256,4],[8,132]]), axis labels, and legend placement."
+    },
+    {
+      "id": "panel_c_calibration",
+      "status": "pass",
+      "evidence": "[panel_c_calibration] Verified panel curves/cells, metrics (AUC 0.995/0.946/0.865, AP 0.992/0.917/0.810, CM [[256,4],[8,132]]), axis labels, and legend placement."
+    },
+    {
+      "id": "panel_d_confusion",
+      "status": "pass",
+      "evidence": "[panel_d_confusion] Verified panel curves/cells, metrics (AUC 0.995/0.946/0.865, AP 0.992/0.917/0.810, CM [[256,4],[8,132]]), axis labels, and legend placement."
+    }
+  ],
+  "edges": [],
+  "verdict": "PASS",
+  "defects": []
+}

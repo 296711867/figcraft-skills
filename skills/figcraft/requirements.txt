@@ -1,0 +1,15 @@
+# FigCraft 2.0 Python dependencies (tiered)
+# Core SVG generation (sci_arch_kit / system_arch): Python 3.10+ standard library only!
+
+# Tier 1: Scientific plots (render.py), geometry probing (probe_geometry.py), tests (check.py)
+numpy>=2.0
+matplotlib>=3.9
+pillow>=10.0
+
+# Tier 2: One-command pure-vector SVG -> PDF & PNG export (optional; browser fallback available)
+cairosvg>=2.7
+
+# Tier 3: Optional enhancements
+# scipy>=1.11        # Faster connected components in probe_geometry.py (pure-numpy fallback built in)
+# pymupdf>=1.24      # PDF page inspection
+# python-pptx>=1.0   # Editable PowerPoint export

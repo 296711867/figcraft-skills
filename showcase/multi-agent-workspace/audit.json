@@ -1,0 +1,188 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "system-architecture",
+  "revision": "r0",
+  "image_file": "preview.png",
+  "image_sha256": "f55d7369e41a5e56352e66a0c15439880170e4b6e71f9bac9f2ba546d3e9893c",
+  "spec_file": "spec.json",
+  "spec_sha256": "83b0ea2ead3dacd8c9808eea4807338dcfc064ba521ff44b62bb3b04034b92c2",
+  "visual_inspector": "Antigravity + GLM-5.3-Flash + GPT-6.3-Astra",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "All 13 orthogonal edges connect declared module ports cleanly; Band 2 fan-out clears both left rider-chip and right corner-tag pill."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "Complete top-down execution from Research Inputs through 4 parallel workers and verification gate to Deliverable Bundle, plus explicit right-gutter FAIL->Fix loop."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "Two-pass text halos render cleanly in CairoSVG across pastel, academic, and tech skins; 0 automated collisions; 180.00 mm pure-vector PDF."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "Four numbered rider-chip bands and badges 1-6 make orchestration flow and revision loop legible within seconds."
+    }
+  },
+  "nodes": [
+    {
+      "id": "input",
+      "status": "pass",
+      "evidence": "[input] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "planner",
+      "status": "pass",
+      "evidence": "[planner] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "lit",
+      "status": "pass",
+      "evidence": "[lit] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "data",
+      "status": "pass",
+      "evidence": "[data] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "fig",
+      "status": "pass",
+      "evidence": "[fig] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "prose",
+      "status": "pass",
+      "evidence": "[prose] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "store",
+      "status": "pass",
+      "evidence": "[store] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "lint",
+      "status": "pass",
+      "evidence": "[lint] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "[judge] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    },
+    {
+      "id": "pkg",
+      "status": "pass",
+      "evidence": "[pkg] Verified card text, semantic left accent bar, order badge, and band alignment across pastel, academic, and tech renders."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_01",
+      "from": "input",
+      "to": "planner",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[input->planner] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_02",
+      "from": "planner",
+      "to": "lit",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[planner->lit] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_03",
+      "from": "planner",
+      "to": "data",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[planner->data] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_04",
+      "from": "planner",
+      "to": "fig",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[planner->fig] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_05",
+      "from": "planner",
+      "to": "prose",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[planner->prose] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_06",
+      "from": "lit",
+      "to": "store",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[lit->store] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_07",
+      "from": "data",
+      "to": "store",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[data->store] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_08",
+      "from": "fig",
+      "to": "store",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[fig->store] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_09",
+      "from": "prose",
+      "to": "store",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[prose->store] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_10",
+      "from": "store",
+      "to": "lint",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[store->lint] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_11",
+      "from": "lint",
+      "to": "judge",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[lint->judge] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_12",
+      "from": "judge",
+      "to": "pkg",
+      "kind": "flow",
+      "status": "pass",
+      "evidence": "[judge->pkg] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    },
+    {
+      "id": "edge_13",
+      "from": "judge",
+      "to": "planner",
+      "kind": "feedback",
+      "status": "pass",
+      "evidence": "[judge->planner] Verified orthogonal routing, white-halo label readability, and zero rider-chip or card crossings."
+    }
+  ],
+  "verdict": "PASS",
+  "defects": []
+}

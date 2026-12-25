@@ -1,0 +1,17 @@
+# Changelog
+
+## 2.0.0
+
+### Breaking Changes (Single-Skill Architecture)
+- Consolidated the 9 fragmented v1 skills (`paper-figure`, `codex-figure-workflow`, `hand-svg-structure`, `parametric-diagram`, `data-figures-rerender`, `declarative-engine`, `game-arch-diagram`, `style-presets`, `visual-acceptance`) plus nested upstream `diagram-design/SKILL.md` into **one self-contained flagship skill**: `skills/figcraft/SKILL.md`.
+- Removed pre-baked 5.1 MiB `gallery.html` and 100 generated demo renders from the skill install folder so `skills/figcraft/` installs cleanly at ~1.5 MiB with zero escaping links. See [docs/migration-v2.md](docs/migration-v2.md).
+
+### Major Enhancements
+- **SCI Architecture Engine (`scripts/sci_arch_kit.py`)**: Morandi white-interior flush-header standard, bookend-12 top/bottom header symmetry, 4 layouts (`bookend-12`, `columns`, `two-row`, `layered`), print-width-driven typography (`width_mm -> target pt`), CairoSVG-safe typographic `math_line()` sub/superscripts, 26 parameterized pure-vector scientific micro-visual glyphs, and built-in topology validation.
+- **Publication Data Plots (`scripts/render.py`)**: Preserved all 20 chart templates and statistical checks; added 4 publication palettes (`morandi`, `nature`, `okabe-ito`, `grayscale`), `--title-mode auto` (no redundant top title on single paper figures), pure-vector `confusion` & `correlation` matrices, multi-model ROC/PR/Calibration series comparison, grayscale violin hatching, pre-write NaN guard, and `rc_context` isolation.
+- **System Architecture & Skins (`scripts/system_arch.py`, `scripts/core/style_presets.py`)**: Synced `pastel` preset, added `morandi`, unified 5 skins with clean semantic keys (`accent_*` / `neutral_*` + legacy aliases), rider-chip bands, order badges, white-halo labels, and automated 6-defect collision checking.
+- **Export, Static Linter & RenderAudit v2 (`scripts/export_and_lint.py`, `scripts/audit_figure.py`)**: Added 12 static SVG checks (`SVG001–SVG012`), one-command CairoSVG PDF/PNG export with browser fallback pages, and SHA-256-bound RenderAudit v2 ledgers.
+- **Zero-Install Prompts & Hero Showcases**: Added copy-paste prompts under `prompts/` and 3 reproducible, visually audited Hero Showcases under `showcase/`.
+
+## 1.0.0
+- Initial multi-skill release covering probed-geometry SVG replication, parametric diagrams, frozen-table re-renders, style presets, Codex workflow, and 65-type paper-figure catalog.

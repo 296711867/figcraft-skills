@@ -1,0 +1,45 @@
+{
+  "type": "multi-panel",
+  "palette": "morandi",
+  "title_mode": "auto",
+  "synthetic": true,
+  "provenance": {
+    "source": "showcase/model-evaluation/data/predictions.json (synthetic benchmark, seed=20261225, N=400)",
+    "note": "All four panels derive from the same frozen predictions table; synthetic showcase only."
+  },
+  "spec_sha256": "5cb735b6c1c141c5869295f1c7bb6cd546837ad690f7b9da9480f5ff7ea11d20",
+  "data_sha256": "ac50de92cb8f91bef4a474987ec86c0a6112366feb5cf27e8951f31e7ef1de52",
+  "width_mm": 180.0,
+  "dpi": 600,
+  "grayscale": false,
+  "pure_vector": true,
+  "fonts_resolved": [
+    "Arial",
+    "Segoe UI",
+    "DejaVu Sans",
+    "Microsoft YaHei"
+  ],
+  "cjk_warnings": [],
+  "python": "3.14.6",
+  "matplotlib": "3.11.0",
+  "numpy": "2.4.6",
+  "files": [
+    "figure.svg",
+    "figure.pdf",
+    "preview.png"
+  ],
+  "text_outside_canvas": [],
+  "visual_review": "pending",
+  "method": "Declared data; see references/data-plotting.md",
+  "export_png_dpi": 600,
+  "export_png_pixels": [
+    4251,
+    3061
+  ],
+  "preview_png": {
+    "file": "preview.png",
+    "width_px": 1800,
+    "height_px": 1296,
+    "note": "Downscaled web preview; regenerate 600 dpi PNG via generate.py"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "FigCraft · 科研与技术配图"
+  short_description: "SCI 莫兰迪纯矢量架构图、20 类出版级统计图、45 类图型规范、5 套系统架构皮肤与 RenderAudit 验收闭环"
+  default_prompt: "使用 $figcraft，根据我提供的论文、实验数据、项目源码或参考截图，自动选择路线生成可编辑的 SVG/PDF/高清 PNG 并完成视觉验收。"

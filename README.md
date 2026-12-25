@@ -1,159 +1,184 @@
 <div align="center">
 
-🌐 本开源项目已链接并认可 <a href="https://linux.do/"><strong>LINUX DO</strong></a> 社区
+# FigCraft
 
-</div>
+**把论文、实验数据和项目源码，画成可以直接投稿的科研图。**
 
----
-
-<div align="center">
-
-# 🎨 figcraft-skills
-
-**Agent skills for publication-quality paper figures**
-**让 AI Agent 稳定产出印刷级论文配图的技能包**
+简体中文 · [English](README_EN.md) · [零安装提示词](prompts/quick-start.md) · [安装与客户端配置](docs/installation.md) · [v1 迁移指南](docs/migration-v2.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Skills](https://img.shields.io/badge/skills-8-7B61FF)
-![Figures validated](https://img.shields.io/badge/figures%20validated-25%2B-2EA44F)
-![Tested with](https://img.shields.io/badge/tested%20with-GLM--5.3--Flash-D9630E)
-
-*Probed-geometry SVG replication · Parametric diagram sources · Data-faithful re-renders · Visual-judge acceptance loop*
+[![Skill](https://img.shields.io/badge/skill-1%20unified%20entry-2B4C6F)](skills/figcraft/SKILL.md)
+[![Chart Types](https://img.shields.io/badge/chart%20types-65-4D7C64)](skills/figcraft/references/chart-catalog.md)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-387BCD)](https://linux.do/)
 
 </div>
 
----
+让 AI 画论文配图，最让人头疼的通常是三件事：画出来像网页宣传卡片，文字压线或者公式乱码，数据点还被悄悄改过。
 
-## Codex 完整流程与实战
+FigCraft 把整套科研出图流程收拢为**唯一一个自包含技能 `figcraft`**。装好后直接用自然语言把论文、数据表或参考截图发给 AI，它会自动选路线并写出可编辑图源，再导出矢量 PDF 和高清 PNG，最后对照渲染图把关。
 
-新增 [Codex 制图指南](CODEX.md) 与 [codex-figure-workflow](skills/codex-figure-workflow/SKILL.md)：从项目事实梳理到参数化 SVG、浏览器导出和独立视觉验收。附 [小马宝莉塔罗网站实战](examples/pony-tarot/CASE.md)、可重生成图源和结果图。
-
-![Codex 架构图实战](examples/pony-tarot/pony-tarot-architecture.png)
-
-## 新增：65 类论文配图入口
-
-新增 **[paper-figure](skills/paper-figure/SKILL.md)**，可整目录独立安装。包含参考项目的 45 类布局规范与示例，加 20 类可直接运行的科研图模板（分布、区间、模型评价、诊断、场、信号与多面板）。已有五条路线和两个参考项目保留。
-
-- [65 类索引](skills/paper-figure/references/chart-catalog.md)：区分 Agent 按规范绘制与脚本直接渲染。
-- [离线图型画廊](skills/paper-figure/gallery.html)：可搜索图型与查看示例；科研示例全部标为合成数据。
-- [科研模板与输入](skills/paper-figure/references/scientific-recipes.md)：20 类完整 JSON 与统计约定。
-- [论文样式和交付](skills/paper-figure/references/publication.md)：灰度/彩色、真实尺寸、数据来源、字体和视觉检查。
-
-直接请 Agent：「读取上述 paper-figure/SKILL.md，按我的真实数据或参考图生成论文配图，保留图源、SVG/PDF/PNG 与验收记录。」不需要先配置品牌或联网字体。
-
-在技能目录运行 `python scripts/render.py --list` 查看 65 类。用 `--spec 文件.json --out 输出目录` 绘制；`--demo all` 仅生成明确标记的合成样例。需本地 numpy、matplotlib；检查与画廊还需 Pillow。
-
-Codex 安装：将 `skills/paper-figure` 整目录复制到 `~/.codex/skills/paper-figure`，即可使用 `$paper-figure`。这次只修改项目，没有自动改动个人已安装技能。
-
-## Why / 为什么
-
-"Draw Figure 1 like the reference" is where AI agents usually produce something *almost* right — wrong fonts, drifting layouts, hand-moved data points, and no way to verify. This repo packages the workflow that fixes it:
-
-**Four routes cover every figure type, one acceptance loop gates them all.**
-
-"照着参考图画一张 Figure 1"是 AI 出图最容易翻车的任务——字体不对、布局漂移、数据点被手挪、还没法验证。本仓库把解决它的完整工作流打包成技能：
-
-> **四条路线覆盖全部图型，一条验收闭环兜底。**
-
-| | Reference → Replica | Reference → Replica |
-|---|---|---|
-| 📷 | ![ECG before/after](assets/before_after_ecg.png) | |
-| | *Bitmap reference → probed-geometry SVG (every box/text/arrow at probed coordinates)* | |
-
-## The nine skills / 九个技能
-
-| Skill | Use when | What you get |
-|---|---|---|
-| [`paper-figure`](skills/paper-figure/SKILL.md) | 65 chart families: guided SVG layouts + runnable scientific templates | Print styles, SVG/PDF/PNG, provenance and offline gallery |
-| [`codex-figure-workflow`](skills/codex-figure-workflow/SKILL.md) | End-to-end project diagrams in Codex | Source-backed structure → SVG/PNG → acceptance, with a real website case |
-| [`game-arch-diagram`](skills/game-arch-diagram/SKILL.md) | **Software/game architecture figures** — layered bands, state machine, feedback loops | Design language (rider-chip band titles, semantic tints + accent bars, update-order badges, white-halo labels) + 6-defect collision catalogue from real judge rounds |
-| [`hand-svg-structure`](skills/hand-svg-structure/SKILL.md) | Replicating a **bitmap** structure figure (block diagram / flowchart / network) | `probe_geometry.py` (connected-component boxes, ring-scan circles, text-row baselines, color extraction) + `prepare_export_pages.py` (tile-safe browser export pages) |
-| [`parametric-diagram`](skills/parametric-diagram/SKILL.md) | Drawing a structure figure **from scratch** that will be revised | `make_fig.py` — geometry/topology/style declared in three blocks; the script is the single source of truth |
-| [`data-figures-rerender`](skills/data-figures-rerender/SKILL.md) | **Data figures** (scatter/bar/slope) — points are real results | Re-render from the same frozen tables, encodings kept item-by-item; SVG + 600 dpi PNG; [`PITFALLS.md`](skills/data-figures-rerender/PITFALLS.md) with 10 field-tested traps |
-| [`declarative-engine`](skills/declarative-engine/SKILL.md) | Grid-based block diagrams via a declarative layout engine | Config syntax + three real manuscript configs + no-download SVG extraction |
-| [`visual-acceptance`](skills/visual-acceptance/SKILL.md) | **Before delivery, always** | Live-page screenshots, tiling self-check (`check_tiling.py`), vision-judge dispatch templates, evidence-driven fix discipline |
-| [`style-presets`](skills/style-presets/SKILL.md) | One figure, several finishes — **academic (default) / web / tech** | Token-dict presets (`get_style()`), swap skins without touching geometry; GPU-pipeline example regenerates all three from one declaration |
-
-| 技能 | 何时用 | 产出 |
-|---|---|---|
-| `paper-figure` | 65 类论文图型：45 类按规范绘制 + 20 类可运行科研模板 | 打印样式、SVG/PDF/PNG、来源记录与离线画廊 |
-| `codex-figure-workflow` | Codex 从源码完成整套架构图 | 完整指南、参数化图源、结果图和验收实战 |
-| `game-arch-diagram` | 软件 / 游戏架构图（分层带 + 状态机 + 反馈回路） | 设计语言七件套（骑缝标题牌 / 语义色浅底 / 色条 / 顺序徽标 / 白描边标签）+ 视觉裁判实战缺陷库 |
-| `hand-svg-structure` | 复刻位图结构图（框图/流程/网络/示意） | 位图几何配色程序化探测 + 防平铺导出页工具 |
-| `parametric-diagram` | 从零画会反复修改的结构图 | 参数化脚本即图源：几何/拓扑/样式三段声明，改声明重跑即再生 |
-| `data-figures-rerender` | 数据图（散点/柱状/斜率）——点是真数据 | 同一批冻结表格重渲染，编码逐项保持；绝不手挪数据点 |
-| `declarative-engine` | 网格型框图/网络总览/部署流程图 | 声明式引擎配置语法 + 三份真实论文图配置 |
-| `visual-acceptance` | 交付前必过 | 活页面截屏、平铺自检、独立视觉裁判逐字对照、按像素证据修根因 |
-| `style-presets` | 同一张结构图出科研风（默认）/web 风/科技风多版本 | 样式令牌字典 `get_style()`，换肤不动几何内容；GPU 流程图一图三款示例 |
-
-Codex 新增组合入口：[codex-figure-workflow](skills/codex-figure-workflow/SKILL.md)，适用于基于实际项目制作结构图并完成整套交付。它复用以上路线，不替代它们。
-
-## More before/after / 更多对比
-
-<p>
-  <img src="assets/before_after_mlp.png" width="49%" alt="MLP before/after">
-  <img src="assets/before_after_roadmap.png" width="49%" alt="Roadmap before/after">
+<p align="center">
+  <img src="showcase/sci-risk-pipeline/preview.png" alt="FigCraft 2.0 SCI 方法架构图样图（莫兰迪白底纯矢量）" width="100%">
 </p>
 
-*Left pair: textbook network figure — bitmap reference vs parametric-script replica (stacked arrowhead clusters, upright digit subscripts). Right pair: research roadmap — matplotlib original vs hand-authored SVG.*
+<p align="center">
+  <sub><b>旗舰样图 01：SCI 方法架构图（bookend-12 莫兰迪白底纯矢量）</b> · <a href="showcase/sci-risk-pipeline/figure.svg">可编辑 SVG</a> · <a href="showcase/sci-risk-pipeline/figure.pdf">矢量 PDF</a> · <a href="showcase/sci-risk-pipeline/generate.py">生成源码</a> · <a href="showcase/sci-risk-pipeline/audit.json">验收记录</a></sub>
+</p>
 
-## Results / 战绩
+---
 
-| Batch | Figures | Outcome |
-|---|---|---|
-| Journal manuscript figures (re-render) | 6 | 6/6 PASS, first round |
-| Journal submission figures (7 + graphical abstract) | 8 | 8/8 PASS, first round |
-| Thesis architecture figures (redrawn) | 11 | 11/11 PASS after 2 rounds |
-| Single-figure replications (ECG pipeline, MLP) | 2 | PASS |
-| Game architecture figure (design-polish rounds) | 1 | PASS after 2 judge rounds — 6 collision defects catalogued into [`game-arch-diagram`](skills/game-arch-diagram/SKILL.md) |
+## 30 秒上手
 
-All accepted figures shipped as **SVG (vector) + 600 dpi PNG**, judge-verified string-by-string and arrow-by-arrow against their references.
-
-所有通过验收的图均以 **SVG 矢量 + 600 dpi PNG** 交付，由独立视觉裁判逐字符串、逐箭头对照参考图后放行。
-
-## Install / 安装到你的 Agent
-
-Each folder under [`skills/`](skills/) is a self-contained skill in the common `SKILL.md` format (frontmatter + workflow). To use:
+### 安装技能（只需注册 1 个入口）
 
 ```bash
-# Claude Code / ZCode — per project
-cp -r skills/hand-svg-structure  .claude/skills/
-# or globally
-cp -r skills/hand-svg-structure  ~/.claude/skills/
+# 需要 Node.js；未装 Node.js 可手动复制单个目录或用下方零安装提示词
+npx skills add 296711867/figcraft-skills
 ```
 
-Then just ask your agent: *"Replicate this reference figure as a print-quality SVG"* — the skill drives the workflow (probe → author → export → judge).
+全仓库只有一个技能目录 `skills/figcraft/`，兼容 Claude Code、Codex、Cursor 以及 Antigravity 和 ZCode。装完不会往客户端里塞进一堆重复命令，手动安装也只需复制这一个目录，详见[安装指南](docs/installation.md)。
 
-每个技能目录自带 `SKILL.md`（frontmatter + 工作流）与所需工具脚本，复制到 Agent 的技能目录即可被自动发现。数据图路线的 `load()` 需要对接你自己的冻结结果表。
+装好后把材料交给 AI，像平常一样提要求就行：
 
-## Tested with / 实测环境
-
-The original paper cases were tested with **GLM-5.3-Flash** (ZCode). The added website architecture case was completed in **Codex desktop**. The workflow is model-agnostic.
-
-原有论文案例由 **GLM-5.3-Flash**（ZCode）完成；新增网站架构图案例在 **Codex 桌面环境**完成。方法不绑定模型——具备文件读写、浏览器渲染与独立视觉检查能力的 Agent 均可使用。
-
-## Repository layout / 目录
-
+```text
+阅读这篇论文的方法章节，帮我画一张双栏 180 mm 宽的 Figure 1。
+用莫兰迪白底纯矢量风格，每个阶段嵌真实科学图元，保留可编辑 SVG 并检查所有箭头和数学符号。
 ```
+
+```text
+用这份冻结 CSV 画出 ROC、PR、校准曲线和混淆矩阵四联图，莫兰迪配色，导出 180 mm 600 dpi 的矢量 PDF 和 PNG。
+```
+
+### 暂时不想安装？复制提示词马上用
+
+直接打开 [prompts/quick-start.md](prompts/quick-start.md) 复制整段提示词发给任意 AI，零配置就能体验同款制图与自查规范。[prompts/](prompts/README.md) 目录里也备好了各场景专项提示词。
+
+---
+
+## 你手里有什么材料，就能画什么图
+
+| 手里的材料 | 自动匹配的路线 | 最终拿到什么 |
+|---|---|---|
+| 论文方法章节或模型代码 | **SCI 方法架构图** | 莫兰迪白底纯矢量 SVG 与 PDF（附 2.5× 预览），配 26 种科学微图元与印刷字号换算 |
+| CSV 或 JSON 实验结果 | **科研统计与数据保真重绘** | 20 类出版级统计模板，四套配色可选，默认去掉冗余顶标题并记录 SHA-256 来源 |
+| 开源项目或系统源码 | **软件与多智能体架构图** | 核对真实代码关系，同一份声明支持五套皮肤一键切换，针对六类常见碰撞做布局避让与检查 |
+| 模糊截图或旧论文插图 | **位图几何探测复刻** | 程序提取盒边界与主色，按原坐标还原清晰矢量图 |
+| Mermaid 或 draw.io / Excalidraw | **离线提取与论文重排** | 剥离草图杂乱布局，保留节点与关系并按出版规范重绘 |
+
+除了上面的核心工具，技能内部还打包了 **45 类通用图型布局规范**（覆盖时序、状态机、ER、桑基与甘特等常见结构）和 **20 类可直接运行的 Python 科研模板**，完整清单见 [65 类图型索引](skills/figcraft/references/chart-catalog.md)。
+
+---
+
+## 实测效果一览
+
+仓库里的展示图全部由本库脚本直接生成，附带源码与验收账本，本地安装后可以原样复现。
+
+### 样图 02：四联模型评估图（180 mm · 600 dpi · 纯矢量）
+
+四个子图全部读取同一份冻结预测表 `showcase/model-evaluation/data/predictions.json`。混淆矩阵改用矢量矩形和矢量色条绘制，SVG 与 PDF 均无内嵌位图。单图默认隐藏顶部冗余大标题，把说明留给论文图注。
+
+<p align="center">
+  <img src="showcase/model-evaluation/preview.png" alt="FigCraft 2.0 四联模型评估纯矢量样图" width="94%">
+</p>
+
+<p align="center">
+  <sub><a href="showcase/model-evaluation/figure.svg">可编辑 SVG</a> · <a href="showcase/model-evaluation/figure.pdf">矢量 PDF</a> · <a href="showcase/model-evaluation/generate.py">复现脚本</a> · <a href="showcase/model-evaluation/data/predictions.json">冻结数据（合成演示）</a></sub>
+</p>
+
+### 样图 03：多智能体协作架构（一套图源，五套风格换肤）
+
+几何坐标、节点文案与视觉皮肤完全分离。只改一个 `--style` 参数，同一张架构图就能切出粉彩卡片（`pastel`）、论文白底（`academic`）、科研莫兰迪（`morandi`），以及面向汇报的 `web` 与深色 `tech` 皮肤，无需重调任何连线。
+
+<p align="center">
+  <img src="showcase/multi-agent-workspace/preview.png" alt="FigCraft 2.0 多智能体协作架构图（粉彩卡片风）" width="96%">
+</p>
+
+<p align="center">
+  <img src="showcase/multi-agent-workspace/variant_academic.png" width="48%" alt="同一份图源切换为 academic 科研风">
+  <img src="showcase/multi-agent-workspace/variant_tech.png" width="48%" alt="同一份图源切换为 tech 深色科技风">
+</p>
+
+<p align="center">
+  <sub><a href="showcase/multi-agent-workspace/figure.svg">可编辑 SVG（pastel）</a> · <a href="showcase/multi-agent-workspace/generate.py">一源多风格脚本</a> · <a href="showcase/multi-agent-workspace/spec.json">结构声明 JSON</a></sub>
+</p>
+
+### 参考图高保真复刻（几何探测 → 矢量还原）
+
+面对位图截图，先跑 `probe_geometry.py` 测出盒子边界、文字行基线与真实色值，再在原坐标系里还原清晰矢量图。更多历史实战与网站源码案例见 [showcase/legacy/](showcase/legacy/README.md)。
+
+<p align="center">
+  <img src="showcase/legacy/before_after_ecg.png" width="100%" alt="ECG 前缀分类器位图复刻前后对比">
+</p>
+
+<p align="center">
+  <img src="showcase/legacy/before_after_mlp.png" width="48%" alt="三层全连接网络复刻对比">
+  <img src="showcase/legacy/before_after_roadmap.png" width="48%" alt="技术路线图矢量重绘对比">
+</p>
+
+---
+
+## 为什么这套方案画出来的图更稳
+
+1. **印刷尺寸反推字号**
+   画布上的字号直接按目标印刷宽度（89 mm 单栏或 180 mm 双栏）反算真实磅值，避免屏幕看着清楚、插进论文却小到糊成一团。
+2. **书挡对称标题与真实科学图元**
+   SCI 四阶段架构图把 `(a)(b)` 标题放顶部、`(c)(d)` 标题放底部，中间跨阶段折线直接连入目标端口，绝不压住标题文字。子框内部直接调用 26 种科学微图元，告别清一色文字方框。
+3. **跨平台数学排版避免乱码**
+   自带 `math_line()` 显式上下标排版与 CairoSVG 静态体检，自动拦截居中 `<tspan>` 错位、原始 LaTeX 符号泄漏以及过小字号和外链字体。
+4. **机器检查加视觉验收闭环**
+   每张图都绑定 `RenderAudit v2`（`audit_figure.py`）的 SHA-256 校验账本。图源或成品只要改过一个像素，旧验收记录就会自动失效。交付前必须按拓扑四连问实际看图，未目检绝不伪造通过。
+
+---
+
+## 本地命令速查
+
+仅生成可编辑 SVG 时只需要 Python 3.10+ 标准库。需要运行统计图和一键导出 PDF/PNG 时，先执行 `pip install -r skills/figcraft/requirements.txt`。
+
+```bash
+# 环境与字体诊断
+python skills/figcraft/scripts/doctor.py
+
+# 查看 65 类图型清单
+python skills/figcraft/scripts/render.py --list
+
+# 生成 SCI 架构图示例（导出 SVG + PDF + 2.5x PNG + 静态体检）
+python skills/figcraft/scripts/sci_arch_kit.py --self-test --out figure-output/sci-demo
+
+# 生成四套色板中的科研统计图
+python skills/figcraft/scripts/render.py --spec skills/figcraft/examples/specs/roc.json --palette morandi --out figure-output
+
+# 同一图源一键输出五套系统架构皮肤
+python skills/figcraft/scripts/system_arch.py --self-test --style all --out figure-output/sys-demo
+
+# 生成离线可搜索 65 类画廊
+python skills/figcraft/scripts/gallery.py --render-demos --out figure-output/gallery.html
+
+# 运行全套行为与分发测试
+python skills/figcraft/scripts/check.py --full
+python tools/check_distribution.py
+```
+
+---
+
+## 仓库结构
+
+```text
 figcraft-skills/
-├── skills/
-│   ├── paper-figure/           # 65-type routing, 20 scientific renderers, gallery
-│   ├── hand-svg-structure/     # probe tool + export pages + examples
-│   ├── parametric-diagram/     # make_fig.py template + example
-│   ├── data-figures-rerender/  # re-render template + PITFALLS.md
-│   ├── declarative-engine/     # config syntax + manuscript configs
-│   ├── visual-acceptance/      # check_tiling.py + judge templates
-│   ├── codex-figure-workflow/   # Codex end-to-end entry
-│   └── game-arch-diagram/      # architecture design language + defect catalogue
-├── examples/pony-tarot/         # Codex case, sources, renders, evidence
-├── CODEX.md                    # Codex workflow guide
-├── assets/                     # before/after composites
-├── METHOD.md                   # the 8 principles behind every route
-└── LICENSE                     # MIT
+├── skills/figcraft/          # 唯一可安装的自包含技能包（仅此一份 SKILL.md）
+│   ├── SKILL.md              # 统一入口与自然语言路由
+│   ├── agents/openai.yaml    # 客户端展示元数据
+│   ├── assets/catalog.json   # 65 类图型单一事实源
+│   ├── references/           # 按需加载的五条路线规范与 45 类布局指导
+│   ├── scripts/              # 核心绘图引擎、Linter、RenderAudit 与导入器
+│   └── examples/specs/       # 20 类统计模板与 3 份架构示例 JSON
+├── prompts/                  # 零安装复制即用提示词（中英文）
+├── showcase/                 # 三张旗舰样图及历史对比案例（全部可复现）
+├── docs/                     # 安装指南、v2 迁移说明与验收矩阵
+└── tools/                    # 单技能分发校验与全仓断链检查
 ```
 
-Start with [`METHOD.md`](METHOD.md) — the eight principles (declare-don't-draw, semantic palettes, grid rhythm, probe-don't-eyeball, …) that every route assumes.
+## 致谢与许可
 
-## License / 许可
-
-[MIT](LICENSE) — use it, fork it, ship it. Example figures included for demonstration; please don't reuse them in your own papers.
+- 本开源项目链接并认可 [LINUX DO](https://linux.do/) 社区，感谢社区朋友的反馈与讨论。
+- 依据 MIT 许可整合了上游开源项目的布局参考与审计思想，详情见 [NOTICE.md](NOTICE.md)。
+- 仓库代码按 [MIT License](LICENSE) 开源。展示样图仅供演示与复现测试，请勿直接照搬至个人投稿正文。

@@ -1,0 +1,40 @@
+{
+  "layout": "columns",
+  "width_mm": 180,
+  "style": "morandi",
+  "title": "Three-Stage Encoder-Attention-Decoder Architecture",
+  "description": "Compact three-column pure-vector SCI pipeline.",
+  "stages": [
+    {
+      "id": "ENC",
+      "title": "(a) Feature Encoder",
+      "color": "sand",
+      "nodes": [
+        {"id": "E1", "title": "E1. Input Signals", "glyph": "multichannel", "formula": "X ∈ ℝ^{T×C}", "note": "Normalized observations"},
+        {"id": "E2", "title": "E2. Patch Tokens", "glyph": "tokens", "formula": "Z_0 = Embed(X)", "note": "Compact token sequence"}
+      ]
+    },
+    {
+      "id": "CORE",
+      "title": "(b) Structured Attention Core",
+      "color": "blue",
+      "nodes": [
+        {"id": "M1", "title": "M1. Attention Map", "glyph": "attention_matrix", "formula": "A = Softmax(QKᵀ/√d)", "note": "Cross-feature interaction"},
+        {"id": "M2", "title": "M2. Latent Dynamics", "glyph": "trajectory", "formula": "z_{t+1} = F_θ(z_t)", "note": "Smooth state evolution"}
+      ]
+    },
+    {
+      "id": "DEC",
+      "title": "(c) Probabilistic Head",
+      "color": "sage",
+      "nodes": [
+        {"id": "P1", "title": "P1. Uncertainty Band", "glyph": "confidence_band", "formula": "ŷ_t ± q_α σ_t", "note": "Calibrated forecast interval"},
+        {"id": "P2", "title": "P2. Decision Gate", "glyph": "threshold_gate", "formula": "a_t = 𝕀[s_t ≥ τ]", "note": "Actionable trigger"}
+      ]
+    }
+  ],
+  "bridges": [
+    {"from": "E2.right", "to": "M1.left", "label": "Z_0", "color": "blue"},
+    {"from": "M2.right", "to": "P1.left", "label": "z_t", "color": "sage"}
+  ]
+}

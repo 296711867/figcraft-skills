@@ -1,0 +1,143 @@
+{
+  "layout": "bookend-12",
+  "width_mm": 180,
+  "style": "morandi",
+  "title": "Temporal Learning and Calibrated Online Risk Assessment",
+  "description": "Four-stage pure-vector SCI method architecture with strict port-to-port dataflow.",
+  "stages": [
+    {
+      "id": "A",
+      "title": "(a) Causal Signal Encoding",
+      "color": "sand",
+      "nodes": [
+        {
+          "id": "A1",
+          "title": "A1. Multi-Sensor Input",
+          "glyph": "waveform",
+          "formula": "X_{1:t} ∈ ℝ^{T×C}",
+          "note": "Aligned telemetry channels"
+        },
+        {
+          "id": "A2",
+          "title": "A2. Causal Windowing",
+          "glyph": "sliding_window",
+          "formula": "W_t = [t−L+1, t]",
+          "note": "Zero future leakage"
+        },
+        {
+          "id": "A3",
+          "title": "A3. Latent Tokenization",
+          "glyph": "tokens",
+          "formula": "u_t = φ(W_t) ∈ ℝ^d",
+          "note": "Channel-wise embeddings"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "(b) Temporal Representation Learning",
+      "color": "blue",
+      "nodes": [
+        {
+          "id": "B1",
+          "title": "B1. Dilated 3D TCN",
+          "glyph": "tcn_3d",
+          "formula": "h_t = f_θ(u_t)",
+          "note": "Multi-scale receptive field"
+        },
+        {
+          "id": "B2",
+          "title": "B2. Channel Attention",
+          "glyph": "attention_matrix",
+          "formula": "A = Softmax(QKᵀ/√d)",
+          "note": "Structured dependencies"
+        },
+        {
+          "id": "B3",
+          "title": "B3. Flow Velocity Loss",
+          "glyph": "velocity_triangle",
+          "formula": "ℒ = 𝔼‖v_θ − v*‖²",
+          "note": "Nominal dynamics target"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "(c) Online Causal Inference",
+      "color": "sage",
+      "nodes": [
+        {
+          "id": "C1",
+          "title": "C1. Frozen Encoder",
+          "glyph": "layer_stack",
+          "formula": "θ* fixed online",
+          "note": "Deterministic forward pass"
+        },
+        {
+          "id": "C2",
+          "title": "C2. Residual Density",
+          "glyph": "bimodal",
+          "formula": "r_t = ‖ŷ_t − y_t‖₂",
+          "note": "Nominal vs shift separation"
+        },
+        {
+          "id": "C3",
+          "title": "C3. Standardized Score",
+          "glyph": "gaussian",
+          "formula": "s_t = (r_t − μ)/σ",
+          "note": "Upper-tail anomaly score"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "(d) Calibrated Risk & Alerting",
+      "color": "amber",
+      "nodes": [
+        {
+          "id": "D1",
+          "title": "D1. Tail Calibration",
+          "glyph": "calibration_curve",
+          "formula": "p_t = 1 − F(s_t)",
+          "note": "Empirical upper-tail p-value"
+        },
+        {
+          "id": "D2",
+          "title": "D2. Monotone Risk",
+          "glyph": "monotone_hazard",
+          "formula": "R_t = max_{k≤t} g(p_k)",
+          "note": "Running maximum risk"
+        },
+        {
+          "id": "D3",
+          "title": "D3. Rising-Edge Alert",
+          "glyph": "rising_edge",
+          "formula": "a_t = 1[R_{t−1} < τ ≤ R_t]",
+          "note": "First-crossing trigger"
+        }
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "from": "A3.right",
+      "to": "B1.left",
+      "label": "u_t",
+      "color": "blue"
+    },
+    {
+      "from": "B3.bottom",
+      "to": "C1.top",
+      "label": "Freeze trained weights θ* for online inference",
+      "color": "blue",
+      "dashed": true,
+      "lock": true
+    },
+    {
+      "from": "C3.right",
+      "to": "D1.left",
+      "label": "s_t",
+      "color": "amber"
+    }
+  ]
+}

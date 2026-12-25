@@ -1,0 +1,56 @@
+{
+  "engine": "figcraft-sci-arch-2.0",
+  "layout": "bookend-12",
+  "style": "morandi",
+  "width_mm": 180.0,
+  "canvas": {
+    "w": 1160.0,
+    "h": 640.0
+  },
+  "topology": {
+    "ok": true,
+    "layout": "bookend-12",
+    "node_count": 12,
+    "edge_count": 11,
+    "entry_nodes": [
+      "A1"
+    ],
+    "issues": []
+  },
+  "lint": {
+    "ok": true,
+    "pure_vector": true,
+    "dimensions": {
+      "width": 1160.0,
+      "height": 640.0,
+      "width_mm": 180.0
+    },
+    "min_print_font_pt": 5.01,
+    "min_body_print_font_pt": 6.03,
+    "errors": [],
+    "warnings": []
+  },
+  "export": {
+    "backend": "cairosvg",
+    "pdf": {
+      "file": "figure.pdf",
+      "bytes": 96818,
+      "target_width_mm": 180.0
+    },
+    "png": {
+      "file": "preview.png",
+      "bytes": 405448,
+      "width_px": 2900,
+      "height_px": 1600,
+      "scale": 2.5
+    },
+    "notes": []
+  },
+  "svg_sha256": "22689e756740b6d97bdcd66071232bef28452c68c035157ac50c58dab3f64141",
+  "visual_review": "pending",
+  "files": [
+    "figure.svg",
+    "figure.pdf",
+    "preview.png"
+  ]
+}

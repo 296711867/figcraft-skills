@@ -1,6 +1,16 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Working outputs
+figure-output/
+dist/
+build/
+.artifacts/
+.cache/
 
 # OS
 .DS_Store

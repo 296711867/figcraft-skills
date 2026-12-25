@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="856" viewBox="0 0 1220 856" role="img" aria-labelledby="sys-arch-title sys-arch-desc">
+  <title id="sys-arch-title">Multi-Agent Research Workspace</title>
+  <desc id="sys-arch-desc">Example Architecture · Task Planning, Parallel Specialists, Shared Evidence &amp; Independent Review Loop</desc>
+  <defs>
+    <marker id="arr" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-muted" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#475569"/>
+    </marker>
+    <marker id="arr-sand" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#8A6A46"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#2B4C6F"/>
+    </marker>
+    <marker id="arr-sage" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#2F5B46"/>
+    </marker>
+    <marker id="arr-amb" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#9A622B"/>
+    </marker>
+    <marker id="arr-rose" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#8C4E49"/>
+    </marker>
+    <marker id="arr-lav" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#5E4B7A"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-cyan" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-sys" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#6E6D68"/>
+    </marker>
+    <marker id="arr-b0" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#2A78D6"/>
+    </marker>
+    <marker id="arr-b1" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#EB6834"/>
+    </marker>
+    <marker id="arr-b2" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#1BAF7A"/>
+    </marker>
+    <marker id="arr-b3" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#8A8984"/>
+    </marker>
+    <marker id="arr-fb" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#EB6834"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1220" height="856" fill="#FFFFFF"/>
+  <text x="32.0" y="38.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="22.00" font-weight="700" font-style="normal" text-anchor="start" fill="#111111">Multi-Agent Research Workspace</text>
+  <text x="32.0" y="60.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="13.00" font-weight="400" font-style="normal" text-anchor="start" fill="#52514E">Example Architecture · Task Planning, Parallel Specialists, Shared Evidence &amp; Independent Review Loop</text>
+  <line x1="32" y1="74" x2="1188" y2="74" stroke="#E4E3DF" stroke-width="1.2"/>
+  <rect x="32.0" y="98.0" width="1082.0" height="134.0" rx="12" fill="#F4F8FD" stroke="#2A78D6" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="48.0" y="84.2" width="215.0" height="27.5" rx="7" fill="#FFFFFF" stroke="#2A78D6" stroke-width="1.5"/>
+  <text x="155.5" y="102.9" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#2A78D6">1 · Orchestration &amp; Context</text>
+  <rect x="922.1" y="87.1" width="177.9" height="21.8" rx="5" fill="#FFFFFF" stroke="#2A78D6" stroke-width="0.9" stroke-opacity="0.55"/>
+  <text x="1011.1" y="102.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Single Entry · Fact Grounding</text>
+  <rect x="32.0" y="278.0" width="1082.0" height="150.0" rx="12" fill="#FFF7F0" stroke="#EB6834" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="48.0" y="264.2" width="239.6" height="27.5" rx="7" fill="#FFFFFF" stroke="#EB6834" stroke-width="1.5"/>
+  <text x="167.8" y="282.9" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#EB6834">2 · Parallel Specialist Workers</text>
+  <rect x="864.9" y="267.1" width="235.1" height="21.8" rx="5" fill="#FFFFFF" stroke="#EB6834" stroke-width="0.9" stroke-opacity="0.55"/>
+  <text x="982.4" y="282.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Isolated Read-Only / Focused Execution</text>
+  <rect x="32.0" y="474.0" width="1082.0" height="140.0" rx="12" fill="#F2FAF7" stroke="#1BAF7A" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="48.0" y="460.2" width="266.7" height="27.5" rx="7" fill="#FFFFFF" stroke="#1BAF7A" stroke-width="1.5"/>
+  <text x="181.4" y="478.9" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#1BAF7A">3 · Shared Evidence &amp; Verification</text>
+  <rect x="853.7" y="463.1" width="246.3" height="21.8" rx="5" fill="#FFFFFF" stroke="#1BAF7A" stroke-width="0.9" stroke-opacity="0.55"/>
+  <text x="976.8" y="478.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Deterministic Gate · Zero Fabricated PASS</text>
+  <rect x="32.0" y="660.0" width="1082.0" height="132.0" rx="12" fill="#F4F3EF" stroke="#8A8984" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="48.0" y="646.2" width="191.4" height="27.5" rx="7" fill="#FFFFFF" stroke="#8A8984" stroke-width="1.5"/>
+  <text x="143.7" y="664.9" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#8A8984">4 · Publication Delivery</text>
+  <rect x="909.2" y="649.1" width="190.8" height="21.8" rx="5" fill="#FFFFFF" stroke="#8A8984" stroke-width="0.9" stroke-opacity="0.55"/>
+  <text x="1004.6" y="664.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Editable Source + Print Artifacts</text>
+  <rect x="54.0" y="138.0" width="505.0" height="76.0" rx="5.0" fill="#FFFFFF" stroke="#2A78D6" stroke-width="1.5"/>
+  <rect x="55.2" y="141.5" width="4.2" height="69.0" rx="2" fill="#2A78D6"/>
+  <text x="308.5" y="169.7" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Research Inputs</text>
+  <text x="308.5" y="192.7" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Paper Draft · Frozen CSV · Repo Source</text>
+  <circle cx="543.0" cy="154.0" r="10.5" fill="#2A78D6"/>
+  <text x="543.0" y="158.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">1</text>
+  <rect x="587.0" y="138.0" width="505.0" height="76.0" rx="5.0" fill="#FFFFFF" stroke="#2A78D6" stroke-width="1.5"/>
+  <rect x="588.2" y="141.5" width="4.2" height="69.0" rx="2" fill="#2A78D6"/>
+  <text x="841.5" y="169.7" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Lead Coordinator</text>
+  <text x="841.5" y="192.7" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Route Selection · Evidence Lock · Task Split</text>
+  <circle cx="1076.0" cy="154.0" r="10.5" fill="#2A78D6"/>
+  <text x="1076.0" y="158.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">2</text>
+  <rect x="54.0" y="318.0" width="238.5" height="92.0" rx="5.0" fill="#FFFFFF" stroke="#EB6834" stroke-width="1.5"/>
+  <rect x="55.2" y="321.5" width="4.2" height="85.0" rx="2" fill="#EB6834"/>
+  <text x="175.2" y="349.3" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Literature Audit</text>
+  <text x="175.2" y="372.3" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">DOI / CrossRef Check</text>
+  <text x="175.2" y="389.1" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Citation Coverage</text>
+  <rect x="320.5" y="318.0" width="238.5" height="92.0" rx="5.0" fill="#FFFFFF" stroke="#1BAF7A" stroke-width="1.5"/>
+  <rect x="321.7" y="321.5" width="4.2" height="85.0" rx="2" fill="#1BAF7A"/>
+  <text x="441.8" y="349.3" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Data Analysis</text>
+  <text x="441.8" y="372.3" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Frozen Table Load</text>
+  <text x="441.8" y="389.1" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Statistical Metrics</text>
+  <rect x="587.0" y="318.0" width="238.5" height="92.0" rx="5.0" fill="#FFFFFF" stroke="#8A8984" stroke-width="1.5"/>
+  <rect x="588.2" y="321.5" width="4.2" height="85.0" rx="2" fill="#8A8984"/>
+  <text x="708.2" y="349.3" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">FigCraft Engine</text>
+  <text x="708.2" y="372.3" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Editable SVG / PDF</text>
+  <text x="708.2" y="389.1" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">600 dpi Export</text>
+  <rect x="853.5" y="318.0" width="238.5" height="92.0" rx="5.0" fill="#FFFFFF" stroke="#2A78D6" stroke-width="1.5"/>
+  <rect x="854.7" y="321.5" width="4.2" height="85.0" rx="2" fill="#2A78D6"/>
+  <text x="974.8" y="349.3" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Narrative Polish</text>
+  <text x="974.8" y="372.3" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Anti-Defensive Arc</text>
+  <text x="974.8" y="389.1" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">De-AI Hygiene</text>
+  <rect x="54.0" y="514.0" width="327.3" height="82.0" rx="5.0" fill="#FFFFFF" stroke="#1BAF7A" stroke-width="1.5"/>
+  <rect x="55.2" y="517.5" width="4.2" height="75.0" rx="2" fill="#1BAF7A"/>
+  <text x="219.7" y="548.7" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Artifact &amp; Provenance Store</text>
+  <text x="219.7" y="571.7" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Spec JSON · SHA-256 · Source Scripts</text>
+  <circle cx="365.3" cy="530.0" r="10.5" fill="#1BAF7A"/>
+  <text x="365.3" y="534.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">3</text>
+  <rect x="409.3" y="514.0" width="327.3" height="82.0" rx="5.0" fill="#FFFFFF" stroke="#1BAF7A" stroke-width="1.5"/>
+  <rect x="410.5" y="517.5" width="4.2" height="75.0" rx="2" fill="#1BAF7A"/>
+  <text x="575.0" y="548.7" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Automated Linter</text>
+  <text x="575.0" y="571.7" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Topology · Font · Contrast · Tiling</text>
+  <circle cx="720.7" cy="530.0" r="10.5" fill="#1BAF7A"/>
+  <text x="720.7" y="534.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">4</text>
+  <rect x="764.7" y="514.0" width="327.3" height="82.0" rx="5.0" fill="#FFFFFF" stroke="#1BAF7A" stroke-width="1.5"/>
+  <rect x="765.9" y="517.5" width="4.2" height="75.0" rx="2" fill="#1BAF7A"/>
+  <text x="930.3" y="548.7" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Independent Visual Judge</text>
+  <text x="930.3" y="571.7" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">RenderAudit v2 · Pixel Inspection</text>
+  <circle cx="1076.0" cy="530.0" r="10.5" fill="#1BAF7A"/>
+  <text x="1076.0" y="534.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">5</text>
+  <rect x="54.0" y="700.0" width="1038.0" height="74.0" rx="5.0" fill="#FFFFFF" stroke="#8A8984" stroke-width="1.5"/>
+  <rect x="55.2" y="703.5" width="4.2" height="67.0" rx="2" fill="#8A8984"/>
+  <text x="575.0" y="730.7" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="14.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#111111">Reproducible Deliverable Bundle</text>
+  <text x="575.0" y="753.7" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="middle" fill="#52514E">Editable SVG · Vector PDF · High-DPI PNG · Audit Ledger</text>
+  <circle cx="1076.0" cy="716.0" r="10.5" fill="#8A8984"/>
+  <text x="1076.0" y="720.0" font-family="'Times New Roman', 'DejaVu Serif', SimHei, 'Noto Sans CJK SC', serif" font-size="11.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">6</text>
+  <circle cx="559.0" cy="176.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 559.0,176.0 L 585.0,176.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <text x="572.0" y="130.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">Grounded Materials</text>
+  <text x="572.0" y="130.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#3D3C39">Grounded Materials</text>
+  <circle cx="839.5" cy="214.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 839.5,214.0 L 839.5,296.8 Q 839.5,303.8 832.5,303.8 L 178.8,303.8 Q 173.2,303.8 173.2,309.3 L 173.2,316.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="839.5" cy="214.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 839.5,214.0 L 839.5,243.2 Q 839.5,250.2 832.5,250.2 L 446.8,250.2 Q 439.8,250.2 439.8,257.2 L 439.8,316.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="839.5" cy="214.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 839.5,214.0 L 839.5,243.2 Q 839.5,250.2 832.5,250.2 L 713.2,250.2 Q 706.2,250.2 706.2,257.2 L 706.2,316.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <text x="772.9" y="243.2" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">Dispatch</text>
+  <text x="772.9" y="243.2" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#3D3C39">Dispatch</text>
+  <circle cx="839.5" cy="214.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 839.5,214.0 L 839.5,296.8 Q 839.5,303.8 846.5,303.8 L 967.2,303.8 Q 972.8,303.8 972.8,309.3 L 972.8,316.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="173.2" cy="410.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 173.2,410.0 L 173.2,439.2 Q 173.2,446.2 180.2,446.2 L 327.7,446.2 Q 334.7,446.2 334.7,453.2 L 334.7,512.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="439.8" cy="410.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 439.8,410.0 L 439.8,439.2 Q 439.8,446.2 432.8,446.2 L 341.7,446.2 Q 334.7,446.2 334.7,453.2 L 334.7,512.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="706.2" cy="410.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 706.2,410.0 L 706.2,439.2 Q 706.2,446.2 699.2,446.2 L 341.7,446.2 Q 334.7,446.2 334.7,453.2 L 334.7,512.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="972.8" cy="410.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 972.8,410.0 L 972.8,439.2 Q 972.8,446.2 965.8,446.2 L 341.7,446.2 Q 334.7,446.2 334.7,453.2 L 334.7,512.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <circle cx="381.3" cy="555.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 381.3,555.0 L 407.3,555.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <text x="394.3" y="506.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">Static Check</text>
+  <text x="394.3" y="506.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#3D3C39">Static Check</text>
+  <circle cx="736.7" cy="555.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 736.7,555.0 L 762.7,555.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <text x="749.7" y="506.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">Clean Render</text>
+  <text x="749.7" y="506.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#3D3C39">Clean Render</text>
+  <circle cx="928.3" cy="596.0" r="2.5" fill="#6E6D68"/>
+  <path d="M 928.3,596.0 L 928.3,625.2 Q 928.3,632.2 921.3,632.2 L 580.0,632.2 Q 573.0,632.2 573.0,639.2 L 573.0,698.0" fill="none" stroke="#6E6D68" stroke-width="1.70" marker-end="url(#arr-sys)"/>
+  <text x="750.7" y="625.2" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">PASS Verdict</text>
+  <text x="750.7" y="625.2" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#3D3C39">PASS Verdict</text>
+  <circle cx="1092.0" cy="555.0" r="2.5" fill="#EB6834"/>
+  <path d="M 1092.0,555.0 L 1165.0,555.0 Q 1172.0,555.0 1172.0,548.0 L 1172.0,183.0 Q 1172.0,176.0 1165.0,176.0 L 1094.0,176.0" fill="none" stroke="#EB6834" stroke-width="1.70" stroke-dasharray="6,4" marker-end="url(#arr-fb)"/>
+  <text x="1182.0" y="365.5" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="end" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">FAIL → Fix</text>
+  <text x="1182.0" y="365.5" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="600" font-style="normal" text-anchor="end" fill="#EB6834">FAIL → Fix</text>
+  <line x1="32.0" y1="836.0" x2="58.0" y2="836.0" stroke="#6E6D68" stroke-width="1.8"/>
+  <text x="66.0" y="840.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="start" fill="#52514E">Primary execution &amp; artifact flow</text>
+  <line x1="302.2" y1="836.0" x2="328.2" y2="836.0" stroke="#EB6834" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="336.2" y="840.0" font-family="'Times New Roman', 'DejaVu Serif', SimSun, 'Noto Serif CJK SC', serif" font-size="11.80" font-weight="400" font-style="normal" text-anchor="start" fill="#52514E">Iterative root-cause revision loop (on FAIL)</text>
+</svg>
