@@ -1,0 +1,138 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "architecture",
+  "revision": "r2",
+  "image_file": "preview.png",
+  "image_sha256": "cd5b295fb31d6588ea3843800407469474233e94f293c8c445eef560b0488819",
+  "spec_file": "spec.json",
+  "spec_sha256": "501a884555aa9a3bd674d9bd0b9d69b9e5e15d6eaddc658c694664f6fc16e5c7",
+  "visual_inspector": "Antigravity (pixel-verified via read_file)",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "Observed 4 intra-stage downward arrows, 3 crisp horizontal stage bridges between Columns A->B->C->D, and 1 dashed amber feedback return arrow routed safely along the bottom margin from D2 back to B1 with zero box or text crossings."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "Full RGB-D 3DGS-SLAM pipeline flows cleanly from RGB-D keyframe input and SE(3) tracking through 3D Gaussian map primitives and Jacobian splat projection, into 16x16 tile sorting and alpha blending, to photometric/depth loss and adaptive density control closing the loop to the 3D Gaussian map."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "After fixing math subscript braces in r2, L_track(T) and L = lambda L_rgb + (1-lambda) L_D render cleanly with proper spacing; min_body_pt=6.12 at 180 mm, zero lint warnings, zero overlapping formulas or glyphs."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "Four Morandi white-interior flush-header stages (A-Sand, B-Steel Blue, C-Sage Green, D-Warm Amber) plus bespoke pure-vector scientific visuals (frustum/trajectory, 3D ellipsoids, splat ellipse, tile grid, ray-blending, loss curves, Split/Prune ops) read effortlessly in under 3 seconds."
+    }
+  },
+  "nodes": [
+    {
+      "id": "A1",
+      "status": "pass",
+      "evidence": "Stage A upper card renders RGB-D Keyframe Stream with dual RGB & depth frame vector micro-visual and I_k / D_k notation."
+    },
+    {
+      "id": "A2",
+      "status": "pass",
+      "evidence": "Stage A lower card renders SE(3) Camera Tracking with frustum trajectory curve and cleanly typeset L_track(T) subscript."
+    },
+    {
+      "id": "B1",
+      "status": "pass",
+      "evidence": "Stage B upper card renders 3D Gaussian Map Primitives with layered anisotropic ellipsoids and parameterization mu, Sigma, alpha, c."
+    },
+    {
+      "id": "B2",
+      "status": "pass",
+      "evidence": "Stage B lower card renders Jacobian 2D Splat Projection with 3D-to-2D projected ellipse diagram and Sigma' = J W Sigma W^T J^T equation."
+    },
+    {
+      "id": "C1",
+      "status": "pass",
+      "evidence": "Stage C upper card renders 16x16 Tile Depth Sorting with crisp 4x4 grid, shaded splat footprint, and depth-ordered keys."
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "evidence": "Stage C lower card renders Front-to-Back Alpha Blending with ray piercing sorted layers and transmittance product equation."
+    },
+    {
+      "id": "D1",
+      "status": "pass",
+      "evidence": "Stage D upper card renders Photometric & Depth Loss with dual converging loss curves and cleanly spaced L = lambda L_rgb + (1-lambda) L_D."
+    },
+    {
+      "id": "D2",
+      "status": "pass",
+      "evidence": "Stage D lower card renders Adaptive Density Control with visual Split/Clone and Prune/Opacity Reset vector diagram."
+    }
+  ],
+  "edges": [
+    {
+      "id": "g01",
+      "from": "A1",
+      "to": "A2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "Short sand vertical arrow cleanly connects A1 bottom center to A2 top center."
+    },
+    {
+      "id": "g02",
+      "from": "A2",
+      "to": "B1",
+      "kind": "bridge",
+      "status": "pass",
+      "evidence": "Inter-stage bridge cleanly links Stage A right boundary into Stage B left boundary."
+    },
+    {
+      "id": "g03",
+      "from": "B1",
+      "to": "B2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "Short steel-blue vertical arrow cleanly connects B1 bottom center to B2 top center."
+    },
+    {
+      "id": "g04",
+      "from": "B2",
+      "to": "C1",
+      "kind": "bridge",
+      "status": "pass",
+      "evidence": "Inter-stage bridge cleanly links Stage B right boundary into Stage C left boundary."
+    },
+    {
+      "id": "g05",
+      "from": "C1",
+      "to": "C2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "Short sage vertical arrow cleanly connects C1 bottom center to C2 top center."
+    },
+    {
+      "id": "g06",
+      "from": "C2",
+      "to": "D1",
+      "kind": "bridge",
+      "status": "pass",
+      "evidence": "Inter-stage bridge cleanly links Stage C right boundary into Stage D left boundary."
+    },
+    {
+      "id": "g07",
+      "from": "D1",
+      "to": "D2",
+      "kind": "intra",
+      "status": "pass",
+      "evidence": "Short amber vertical arrow cleanly connects D1 bottom center to D2 top center."
+    },
+    {
+      "id": "g08",
+      "from": "D2",
+      "to": "B1",
+      "kind": "feedback",
+      "status": "pass",
+      "evidence": "Dashed amber feedback return loop routes cleanly along the bottom gutter with centered halo label back into Stage B."
+    }
+  ],
+  "verdict": "PASS",
+  "defects": []
+}

@@ -1,0 +1,38 @@
+{
+  "engine": "FigCraft 2.1 SCI Morandi 3DGS-SLAM",
+  "width_mm": 180.0,
+  "files": [
+    "figure.svg",
+    "figure.pdf",
+    "preview.png"
+  ],
+  "lint": {
+    "ok": true,
+    "pure_vector": true,
+    "dimensions": {
+      "width": 1400.0,
+      "height": 686.0,
+      "width_mm": 180.0
+    },
+    "min_print_font_pt": 4.85,
+    "min_body_print_font_pt": 6.12,
+    "errors": [],
+    "warnings": []
+  },
+  "export": {
+    "backend": "cairosvg",
+    "pdf": {
+      "file": "figure.pdf",
+      "bytes": 91183,
+      "target_width_mm": 180.0
+    },
+    "png": {
+      "file": "preview.png",
+      "bytes": 283558,
+      "width_px": 2800,
+      "height_px": 1372,
+      "scale": 2.0
+    },
+    "notes": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "multi-panel",
+  "revision": "r1",
+  "image_file": "preview.png",
+  "image_sha256": "2c5fd8419640ed6ba35d4860f5ab09309dc5f6f2f5340861a949d41aff625523",
+  "spec_file": "spec.json",
+  "spec_sha256": "bc43355a7d3cf4f135efd6bdae569a88a40ca56cb5a5630ad67649d5dba43f42",
+  "visual_inspector": "Antigravity (pixel-verified via read_file)",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "Not applicable to statistical multi-panel figure; axis spines, reference lines, and CI error bars terminate cleanly at exact data coordinates."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "All four panels (a) Ablation Violin, (b) Cross-Benchmark Forest 95% CI, (c) Bland-Altman Agreement, and (d) Compute Scaling OLS Regression render complete data distributions plus explicit SYNTHETIC DEMO footer."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "Inspected both preview.png (nature palette) and variant_grayscale.png (print-safe hatched grayscale): zero label overlap, zero axis clipping, crisp legends, and clear grayscale hatch distinction across all 4 violin variants."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "2x2 balanced grid with clean (a)-(d) labels, muted publication grids, and aligned axis scales makes ablation gains, pooled CI, estimator agreement, and compute scaling immediately scannable."
+    }
+  },
+  "nodes": [
+    {
+      "id": "panel_a_violin",
+      "status": "pass",
+      "evidence": "Panel (a) renders 4 ablation score distributions (Base, +PE, +MHA, Full) with embedded quartiles/medians and clean grayscale hatch patterns in variant_grayscale.png."
+    },
+    {
+      "id": "panel_b_forest",
+      "status": "pass",
+      "evidence": "Panel (b) renders Task A-D plus Pooled effect sizes and supplied 95% CI horizontal bars right of the dashed zero-gain line with no overlapping labels."
+    },
+    {
+      "id": "panel_c_bland-altman",
+      "status": "pass",
+      "evidence": "Panel (c) renders 70 paired estimator points with mean bias (+0.43) and +/-1.96 SD limits of agreement cleanly annotated without overlapping data points."
+    },
+    {
+      "id": "panel_d_regression",
+      "status": "pass",
+      "evidence": "Panel (d) renders 32 compute-scaling points with OLS fit line, shaded 95% CI band, and R^2/slope annotation cleanly positioned inside the plot."
+    }
+  ],
+  "edges": [],
+  "verdict": "PASS",
+  "defects": []
+}

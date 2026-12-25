@@ -1,0 +1,38 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "deck-preview",
+  "revision": "r2",
+  "image_file": "preview.png",
+  "image_sha256": "46ce3e955ea9171be8bb426d48b6f9de9254df3ecd31f68530f88df646682ae1",
+  "spec_file": "spec.json",
+  "spec_sha256": "877d8dc2216048abf0ff4d1a46d48665489f47158086a30e1ea52256b12f638d",
+  "visual_inspector": "Antigravity (pixel-verified via read_file)",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "Slide 1 agenda arrows connect Card 01 -> Card 02 -> Card 03 cleanly; Slides 2 and 3 preserve original port-verified pure-vector arrows directly from mounted vector PDFs."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "Four uniform 16:9 (960 x 540 pt) slides progress logically from Title/Agenda (Slide 1) -> Transformer Architecture Overview (Slide 2) -> Scaled Dot-Product Sketchnote (Slide 3) -> Frozen 4-Panel Benchmark Evidence (Slide 4), with 4/4 pages preserved as pure vector in demo-deck.pdf."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "After wrapping Slide 1 card descriptions onto 2 lines and widening the top pill in r2, every pill, title, card body, footer, and mounted figure across all 4 slides renders cleanly with zero clipping, zero aspect-ratio distortion, and clean white letterboxing margins."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "2x2 contact sheet clearly demonstrates uniform 16:9 aspect-preserving contain fit from merge_deck.py across a journal-minimal cover slide and three real vector FigCraft figures."
+    }
+  },
+  "nodes": [
+    {
+      "id": "plot_deck-preview",
+      "status": "pass",
+      "evidence": "Contact sheet displays all 4 merged 960 x 540 pt slides crisp and legible, verified alongside pypdf check confirming 4/4 pure-vector pages in demo-deck.pdf."
+    }
+  ],
+  "edges": [],
+  "verdict": "PASS",
+  "defects": []
+}

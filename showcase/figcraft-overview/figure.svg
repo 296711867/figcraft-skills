@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="figcraft-overview-title figcraft-overview-desc">
+  <title id="figcraft-overview-title">FigCraft 2.1 Unified Architecture &amp; Workflow Overview</title>
+  <desc id="figcraft-overview-desc">Pure-vector project architecture overview of FigCraft 2.1 single-skill workflow</desc>
+  <defs>
+    <marker id="arr" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-muted" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#475569"/>
+    </marker>
+    <marker id="arr-sand" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#8A6A46"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#2B4C6F"/>
+    </marker>
+    <marker id="arr-sage" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#2F5B46"/>
+    </marker>
+    <marker id="arr-amb" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#9A622B"/>
+    </marker>
+    <marker id="arr-rose" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#8C4E49"/>
+    </marker>
+    <marker id="arr-lav" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#5E4B7A"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-cyan" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-enc" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#315E9B"/>
+    </marker>
+    <marker id="arr-io" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#467652"/>
+    </marker>
+    <marker id="arr-ink" markerWidth="7.5" markerHeight="7.5" refX="6.2" refY="3.75" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0.9 L7.0,3.75 L0,6.6 L1.5,3.75 Z" fill="#192230"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1440" height="720" fill="#FFFFFF"/>
+  <g id="header">
+  <text x="720.0" y="48.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="35.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#192230">FigCraft 2.1 · Unified Scientific &amp; Technical Figure Engine</text>
+  <text x="720.0" y="80.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">One self-contained skill (skills/figcraft/)  ·  Pure-vector SVG &amp; 180 mm PDF  ·  Port-aware RenderAudit v2</text>
+  </g>
+  <text x="162.0" y="118.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#192230">1. Inputs (What You Bring)</text>
+  <text x="438.0" y="118.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">2. Single Skill</text>
+  <text x="798.0" y="118.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#192230">3. Pure-Vector Engines</text>
+  <text x="1238.0" y="118.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#2A5235">4. Verification &amp; Deliverables</text>
+  <g id="col-inputs">
+  <rect x="28.0" y="132.0" width="268.0" height="506.0" rx="12.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.35"/>
+  <rect x="42.0" y="148.0" width="240.0" height="82.0" rx="8.0" fill="#EFF4FC" stroke="#315E9B" stroke-width="1.35"/>
+  <rect x="43.5" y="152.0" width="5.0" height="74.0" rx="2.5" fill="#315E9B"/>
+  <text x="62.0" y="182.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Paper / arXiv Draft</text>
+  <text x="62.0" y="209.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">Method &amp; mechanism</text>
+  <rect x="42.0" y="244.0" width="240.0" height="82.0" rx="8.0" fill="#EDF5E9" stroke="#467652" stroke-width="1.35"/>
+  <rect x="43.5" y="248.0" width="5.0" height="74.0" rx="2.5" fill="#467652"/>
+  <text x="62.0" y="278.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Frozen CSV / JSON</text>
+  <text x="62.0" y="305.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">Real experiment tables</text>
+  <rect x="42.0" y="340.0" width="240.0" height="82.0" rx="8.0" fill="#F5F0FA" stroke="#76519B" stroke-width="1.35"/>
+  <rect x="43.5" y="344.0" width="5.0" height="74.0" rx="2.5" fill="#76519B"/>
+  <text x="62.0" y="374.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Project Codebase</text>
+  <text x="62.0" y="401.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">Modules &amp; agents</text>
+  <rect x="42.0" y="436.0" width="240.0" height="82.0" rx="8.0" fill="#FFF3E5" stroke="#C86B19" stroke-width="1.35"/>
+  <rect x="43.5" y="440.0" width="5.0" height="74.0" rx="2.5" fill="#C86B19"/>
+  <text x="62.0" y="470.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Talk / Defense Deck</text>
+  <text x="62.0" y="497.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">16:9 visual story</text>
+  <rect x="42.0" y="532.0" width="240.0" height="82.0" rx="8.0" fill="#FBF6F0" stroke="#8A6A46" stroke-width="1.35"/>
+  <rect x="43.5" y="536.0" width="5.0" height="74.0" rx="2.5" fill="#8A6A46"/>
+  <text x="62.0" y="566.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Bitmap / Mermaid</text>
+  <text x="62.0" y="593.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">Probe &amp; offline import</text>
+  </g>
+  <g id="col-router">
+  <rect x="344.0" y="132.0" width="188.0" height="506.0" rx="14.0" fill="#EFF4FC" stroke="#315E9B" stroke-width="2.1"/>
+  <rect x="364.0" y="150.0" width="148.0" height="34.0" rx="17.0" fill="#315E9B"/>
+  <text x="438.0" y="173.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">1 × SKILL.md</text>
+  <text x="438.0" y="210.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="600" font-style="normal" text-anchor="middle" fill="#1D3E6E">skills/figcraft/</text>
+  <rect x="360.0" y="232.0" width="156.0" height="76.0" rx="9.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.4"/>
+  <text x="438.0" y="264.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">Freeze Facts</text>
+  <text x="438.0" y="289.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">Verified sources</text>
+  <line x1="438.0" y1="308.0" x2="438.0" y2="334.0" stroke="#315E9B" stroke-width="1.80" marker-end="url(#arr-enc)"/>
+  <rect x="360.0" y="338.0" width="156.0" height="76.0" rx="9.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.4"/>
+  <text x="438.0" y="370.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">Auto-Route</text>
+  <text x="438.0" y="395.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">Fit 89 / 180 mm</text>
+  <line x1="438.0" y1="414.0" x2="438.0" y2="440.0" stroke="#315E9B" stroke-width="1.80" marker-end="url(#arr-enc)"/>
+  <rect x="360.0" y="444.0" width="156.0" height="76.0" rx="9.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.4"/>
+  <text x="438.0" y="476.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">Story Plan</text>
+  <text x="438.0" y="501.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">1–10 figure brief</text>
+  <rect x="360.0" y="556.0" width="156.0" height="62.0" rx="8.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="438.0" y="582.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.50" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">1.21 MiB Pack</text>
+  <text x="438.0" y="606.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">Zero clutter</text>
+  </g>
+  <line x1="282.0" y1="189.0" x2="318.0" y2="189.0" stroke="#475569" stroke-width="1.6"/>
+  <line x1="282.0" y1="285.0" x2="318.0" y2="285.0" stroke="#475569" stroke-width="1.6"/>
+  <line x1="282.0" y1="381.0" x2="318.0" y2="381.0" stroke="#475569" stroke-width="1.6"/>
+  <line x1="282.0" y1="477.0" x2="318.0" y2="477.0" stroke="#475569" stroke-width="1.6"/>
+  <line x1="282.0" y1="573.0" x2="318.0" y2="573.0" stroke="#475569" stroke-width="1.6"/>
+  <line x1="318.0" y1="189.0" x2="318.0" y2="573.0" stroke="#475569" stroke-width="1.6"/>
+  <line x1="318.0" y1="385.0" x2="340.0" y2="385.0" stroke="#315E9B" stroke-width="2.20" marker-end="url(#arr-enc)"/>
+  <g id="col-engines">
+  <rect x="580.0" y="132.0" width="436.0" height="506.0" rx="12.0" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1.35"/>
+  <rect x="596.0" y="148.0" width="404.0" height="86.0" rx="9.0" fill="#F5F0FA" stroke="#76519B" stroke-width="1.5"/>
+  <text x="612.0" y="182.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Editorial Explainer &amp; Sketchnote</text>
+  <text x="612.0" y="211.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">explainer_kit.py · 30s visual story</text>
+  <rect x="926.0" y="163.0" width="14.0" height="14.0" fill="#76519B" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="940.0" y="163.0" width="14.0" height="14.0" fill="#EFEFF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <line x1="942.5" y1="174.5" x2="951.5" y2="165.5" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="954.0" y="163.0" width="14.0" height="14.0" fill="#EFEFF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <line x1="956.5" y1="174.5" x2="965.5" y2="165.5" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="968.0" y="163.0" width="14.0" height="14.0" fill="#EFEFF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <line x1="970.5" y1="174.5" x2="979.5" y2="165.5" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="926.0" y="177.0" width="14.0" height="14.0" fill="#E6DCF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="940.0" y="177.0" width="14.0" height="14.0" fill="#9672C4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="954.0" y="177.0" width="14.0" height="14.0" fill="#EFEFF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <line x1="956.5" y1="188.5" x2="965.5" y2="179.5" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="968.0" y="177.0" width="14.0" height="14.0" fill="#EFEFF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <line x1="970.5" y1="188.5" x2="979.5" y2="179.5" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="926.0" y="191.0" width="14.0" height="14.0" fill="#E6DCF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="940.0" y="191.0" width="14.0" height="14.0" fill="#E6DCF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="954.0" y="191.0" width="14.0" height="14.0" fill="#C1A7E2" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="968.0" y="191.0" width="14.0" height="14.0" fill="#EFEFF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <line x1="970.5" y1="202.5" x2="979.5" y2="193.5" stroke="#CBD5E1" stroke-width="0.9"/>
+  <rect x="926.0" y="205.0" width="14.0" height="14.0" fill="#E6DCF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="940.0" y="205.0" width="14.0" height="14.0" fill="#E6DCF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="954.0" y="205.0" width="14.0" height="14.0" fill="#E6DCF4" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="968.0" y="205.0" width="14.0" height="14.0" fill="#C1A7E2" stroke="#FFFFFF" stroke-width="0.9"/>
+  <rect x="926.0" y="163.0" width="56.0" height="56.0" fill="none" stroke="#76519B" stroke-width="1.15"/>
+  <rect x="596.0" y="248.0" width="404.0" height="86.0" rx="9.0" fill="#EFF4FC" stroke="#315E9B" stroke-width="1.5"/>
+  <text x="612.0" y="282.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">SCI Morandi Method Figures</text>
+  <text x="612.0" y="311.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">sci_arch_kit.py · 4 Morandi layouts</text>
+  <polygon points="929.0,267.5 985.0,272.0 985.0,307.0 929.0,311.5" fill="#DCE8F4" fill-opacity="0.36" stroke="#315E9B" stroke-width="1.1"/>
+  <polygon points="926.0,269.8 982.0,274.3 982.0,309.3 926.0,313.8" fill="#DCE8F4" fill-opacity="0.64" stroke="#315E9B" stroke-width="1.1"/>
+  <polygon points="923.0,272.0 979.0,276.5 979.0,311.5 923.0,316.0" fill="#DCE8F4" fill-opacity="0.96" stroke="#315E9B" stroke-width="1.1"/>
+  <circle cx="937.0" cy="307.5" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="946.3" cy="307.5" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="955.7" cy="307.5" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="965.0" cy="307.5" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="946.3" cy="294.0" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="955.7" cy="294.0" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="965.0" cy="294.0" r="1.9" fill="#FFFFFF" stroke="#315E9B" stroke-width="1.0"/>
+  <circle cx="965.0" cy="281.5" r="2.3" fill="#315E9B"/>
+  <line x1="937.0" y1="305.5" x2="946.3" y2="296.0" stroke="#315E9B" stroke-width="0.85"/>
+  <line x1="946.3" y1="305.5" x2="946.3" y2="296.0" stroke="#315E9B" stroke-width="0.85"/>
+  <line x1="946.3" y1="305.5" x2="955.7" y2="296.0" stroke="#315E9B" stroke-width="0.85"/>
+  <line x1="955.7" y1="305.5" x2="955.7" y2="296.0" stroke="#315E9B" stroke-width="0.85"/>
+  <line x1="955.7" y1="305.5" x2="965.0" y2="296.0" stroke="#315E9B" stroke-width="0.85"/>
+  <line x1="965.0" y1="305.5" x2="965.0" y2="296.0" stroke="#315E9B" stroke-width="0.85"/>
+  <line x1="946.3" y1="292.0" x2="965.0" y2="283.8" stroke="#315E9B" stroke-width="1.0"/>
+  <line x1="965.0" y1="292.0" x2="965.0" y2="283.8" stroke="#315E9B" stroke-width="1.0"/>
+  <rect x="596.0" y="348.0" width="404.0" height="86.0" rx="9.0" fill="#EDF5E9" stroke="#467652" stroke-width="1.5"/>
+  <text x="612.0" y="382.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">20 Publication Data Plots</text>
+  <text x="612.0" y="411.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">render.py · 4 palettes &amp; vector</text>
+  <line x1="928.0" y1="413.0" x2="980.0" y2="413.0" stroke="#94A3B8" stroke-width="1.0"/>
+  <rect x="929.8" y="398.0" width="6.9" height="15.0" rx="1.5" fill="#467652" fill-opacity="0.35" stroke="#467652" stroke-width="0.9"/>
+  <rect x="940.2" y="391.9" width="6.9" height="21.1" rx="1.5" fill="#467652" fill-opacity="0.47" stroke="#467652" stroke-width="0.9"/>
+  <rect x="950.6" y="385.7" width="6.9" height="27.3" rx="1.5" fill="#467652" fill-opacity="0.59" stroke="#467652" stroke-width="0.9"/>
+  <rect x="961.0" y="378.7" width="6.9" height="34.3" rx="1.5" fill="#467652" fill-opacity="0.71" stroke="#467652" stroke-width="0.9"/>
+  <rect x="971.4" y="372.5" width="6.9" height="40.5" rx="1.5" fill="#C86B19" fill-opacity="0.90" stroke="#C86B19" stroke-width="0.9"/>
+  <line x1="928.0" y1="382.2" x2="980.0" y2="382.2" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <rect x="596.0" y="448.0" width="404.0" height="86.0" rx="9.0" fill="#FFF3E5" stroke="#C86B19" stroke-width="1.5"/>
+  <text x="612.0" y="482.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.20" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">5-Skin System Arch &amp; 16:9 Deck</text>
+  <text x="612.0" y="511.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">system_arch.py + merge_deck.py</text>
+  <rect x="922.0" y="469.0" width="17.0" height="17.0" rx="4.0" fill="#4B6F91" stroke="#FFFFFF" stroke-width="1.0"/>
+  <rect x="944.0" y="469.0" width="17.0" height="17.0" rx="4.0" fill="#2A78D6" stroke="#FFFFFF" stroke-width="1.0"/>
+  <rect x="966.0" y="469.0" width="17.0" height="17.0" rx="4.0" fill="#387BCD" stroke="#FFFFFF" stroke-width="1.0"/>
+  <rect x="922.0" y="493.0" width="17.0" height="17.0" rx="4.0" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.0"/>
+  <rect x="944.0" y="493.0" width="17.0" height="17.0" rx="4.0" fill="#22D3EE" stroke="#FFFFFF" stroke-width="1.0"/>
+  <rect x="596.0" y="552.0" width="404.0" height="72.0" rx="9.0" fill="#FFF5CC" stroke="#CFAF57" stroke-width="1.5"/>
+  <text x="798.0" y="581.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#5E4810">Shared Pure-Vector Foundation</text>
+  <text x="798.0" y="608.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#5E4810">36 Glyphs · Cambria Math · 65 Types · ≥ 6 pt</text>
+  </g>
+  <line x1="532.0" y1="341.0" x2="556.0" y2="341.0" stroke="#315E9B" stroke-width="2.0"/>
+  <line x1="556.0" y1="191.0" x2="556.0" y2="491.0" stroke="#315E9B" stroke-width="2.0"/>
+  <line x1="556.0" y1="191.0" x2="592.0" y2="191.0" stroke="#315E9B" stroke-width="1.80" marker-end="url(#arr-enc)"/>
+  <line x1="556.0" y1="291.0" x2="592.0" y2="291.0" stroke="#315E9B" stroke-width="1.80" marker-end="url(#arr-enc)"/>
+  <line x1="556.0" y1="391.0" x2="592.0" y2="391.0" stroke="#315E9B" stroke-width="1.80" marker-end="url(#arr-enc)"/>
+  <line x1="556.0" y1="491.0" x2="592.0" y2="491.0" stroke="#315E9B" stroke-width="1.80" marker-end="url(#arr-enc)"/>
+  <g id="col-deliver">
+  <rect x="1064.0" y="132.0" width="348.0" height="242.0" rx="12.0" fill="#EDF5E9" stroke="#467652" stroke-width="1.8"/>
+  <text x="1238.0" y="162.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#2A5235">Static &amp; Visual Quality Gate</text>
+  <rect x="1080.0" y="180.0" width="316.0" height="52.0" rx="7.0" fill="#FFFFFF" stroke="#7DA885" stroke-width="1.2"/>
+  <rect x="1092.0" y="197.0" width="18.0" height="18.0" rx="4.0" fill="#467652"/>
+  <path d="M 1096.4,206.2 L 1099.7,209.7 L 1105.8,202.3" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1120.0" y="203.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.40" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">SVG001–SVG012 Linter</text>
+  <text x="1120.0" y="224.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">Strict ≥ 6 pt floor &amp; zero LaTeX</text>
+  <rect x="1080.0" y="242.0" width="316.0" height="52.0" rx="7.0" fill="#FFFFFF" stroke="#7DA885" stroke-width="1.2"/>
+  <rect x="1092.0" y="259.0" width="18.0" height="18.0" rx="4.0" fill="#467652"/>
+  <path d="M 1096.4,268.2 L 1099.7,271.7 L 1105.8,264.3" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1120.0" y="265.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.40" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Port-Aware RenderAudit</text>
+  <text x="1120.0" y="286.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">Full-graph SHA-256 tamper lock</text>
+  <rect x="1080.0" y="304.0" width="316.0" height="52.0" rx="7.0" fill="#FFFFFF" stroke="#7DA885" stroke-width="1.2"/>
+  <rect x="1092.0" y="321.0" width="18.0" height="18.0" rx="4.0" fill="#467652"/>
+  <path d="M 1096.4,330.2 L 1099.7,333.7 L 1105.8,326.3" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1120.0" y="327.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.40" font-weight="700" font-style="normal" text-anchor="start" fill="#192230">Pixel Visual Sign-Off</text>
+  <text x="1120.0" y="348.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="start" fill="#475569">4-question topology inspection</text>
+  <line x1="1238.0" y1="374.0" x2="1238.0" y2="404.0" stroke="#467652" stroke-width="2.20" marker-end="url(#arr-io)"/>
+  <rect x="1064.0" y="408.0" width="348.0" height="230.0" rx="12.0" fill="#EFF4FC" stroke="#315E9B" stroke-width="1.8"/>
+  <text x="1238.0" y="438.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19.00" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">Publication Deliverables</text>
+  <rect x="1080.0" y="456.0" width="152.0" height="74.0" rx="8.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.3"/>
+  <text x="1156.0" y="488.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.80" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">Editable SVG</text>
+  <text x="1156.0" y="513.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">Grouped layers</text>
+  <rect x="1244.0" y="456.0" width="152.0" height="74.0" rx="8.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.3"/>
+  <text x="1320.0" y="488.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.80" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">180 mm PDF</text>
+  <text x="1320.0" y="513.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">Pure vector</text>
+  <rect x="1080.0" y="544.0" width="152.0" height="74.0" rx="8.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.3"/>
+  <text x="1156.0" y="576.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.80" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">600 dpi PNG</text>
+  <text x="1156.0" y="601.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">Clean metadata</text>
+  <rect x="1244.0" y="544.0" width="152.0" height="74.0" rx="8.0" fill="#FFFFFF" stroke="#6F95C4" stroke-width="1.3"/>
+  <text x="1320.0" y="576.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.80" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3E6E">16:9 Deck</text>
+  <text x="1320.0" y="601.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.20" font-weight="400" font-style="normal" text-anchor="middle" fill="#475569">PPTX + PDF</text>
+  </g>
+  <line x1="1000.0" y1="191.0" x2="1040.0" y2="191.0" stroke="#467652" stroke-width="1.7"/>
+  <line x1="1000.0" y1="291.0" x2="1040.0" y2="291.0" stroke="#467652" stroke-width="1.7"/>
+  <line x1="1000.0" y1="391.0" x2="1040.0" y2="391.0" stroke="#467652" stroke-width="1.7"/>
+  <line x1="1000.0" y1="491.0" x2="1040.0" y2="491.0" stroke="#467652" stroke-width="1.7"/>
+  <line x1="1040.0" y1="191.0" x2="1040.0" y2="491.0" stroke="#467652" stroke-width="1.7"/>
+  <line x1="1040.0" y1="253.0" x2="1060.0" y2="253.0" stroke="#467652" stroke-width="2.20" marker-end="url(#arr-io)"/>
+  <g id="footer">
+  <rect x="28.0" y="656.0" width="1384.0" height="44.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="720.0" y="684.0" font-family="'Microsoft YaHei', SimHei, Arial, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17.80" font-weight="600" font-style="normal" text-anchor="middle" fill="#1D3E6E">npx skills add 296711867/figcraft-skills   ·   Claude Code · Codex · Cursor · Antigravity · ZCode</text>
+  </g>
+</svg>

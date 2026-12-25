@@ -1,0 +1,27 @@
+{
+  "engine": "FigCraft 2.1 merge_deck",
+  "files": [
+    "demo-deck.pdf",
+    "preview.png"
+  ],
+  "deck_pdf": {
+    "file": "demo-deck.pdf",
+    "pages": 4,
+    "pdf_pages_embedded": 4,
+    "vector_pages": 4,
+    "page_size_pt": [
+      960.0,
+      540.0
+    ],
+    "backend": "pymupdf"
+  },
+  "deck_pptx_verified_mode": "image-based",
+  "export": {
+    "png": {
+      "file": "preview.png",
+      "bytes": 367701,
+      "width_px": 1772,
+      "height_px": 1102
+    }
+  }
+}

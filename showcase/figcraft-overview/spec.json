@@ -1,0 +1,147 @@
+{
+  "type": "project-overview",
+  "title": "FigCraft 2.1 · Unified Scientific & Technical Figure Engine",
+  "width_mm": 180.0,
+  "topology": {
+    "components": [
+      {
+        "id": "in_paper",
+        "label": "Paper / arXiv"
+      },
+      {
+        "id": "in_data",
+        "label": "Frozen CSV / JSON"
+      },
+      {
+        "id": "in_code",
+        "label": "Project Codebase"
+      },
+      {
+        "id": "in_slides",
+        "label": "Talk / Defense"
+      },
+      {
+        "id": "in_import",
+        "label": "Bitmap / Mermaid"
+      },
+      {
+        "id": "router_skill",
+        "label": "Single Entry SKILL.md"
+      },
+      {
+        "id": "eng_explainer",
+        "label": "Editorial Explainer & Sketchnote"
+      },
+      {
+        "id": "eng_sci",
+        "label": "SCI Morandi Architecture"
+      },
+      {
+        "id": "eng_plots",
+        "label": "20 Publication Data Plots"
+      },
+      {
+        "id": "eng_sys_deck",
+        "label": "5-Skin System Arch & 16:9 Deck"
+      },
+      {
+        "id": "shared_core",
+        "label": "Shared Vector Core"
+      },
+      {
+        "id": "qa_gate",
+        "label": "Linter + RenderAudit v2 + Visual QA"
+      },
+      {
+        "id": "deliverables",
+        "label": "Editable SVG / PDF / PNG / PPTX"
+      }
+    ],
+    "connections": [
+      {
+        "id": "f01",
+        "from": "in_paper",
+        "to": "router_skill",
+        "kind": "input"
+      },
+      {
+        "id": "f02",
+        "from": "in_data",
+        "to": "router_skill",
+        "kind": "input"
+      },
+      {
+        "id": "f03",
+        "from": "in_code",
+        "to": "router_skill",
+        "kind": "input"
+      },
+      {
+        "id": "f04",
+        "from": "in_slides",
+        "to": "router_skill",
+        "kind": "input"
+      },
+      {
+        "id": "f05",
+        "from": "in_import",
+        "to": "router_skill",
+        "kind": "input"
+      },
+      {
+        "id": "f06",
+        "from": "router_skill",
+        "to": "eng_explainer",
+        "kind": "route"
+      },
+      {
+        "id": "f07",
+        "from": "router_skill",
+        "to": "eng_sci",
+        "kind": "route"
+      },
+      {
+        "id": "f08",
+        "from": "router_skill",
+        "to": "eng_plots",
+        "kind": "route"
+      },
+      {
+        "id": "f09",
+        "from": "router_skill",
+        "to": "eng_sys_deck",
+        "kind": "route"
+      },
+      {
+        "id": "f10",
+        "from": "eng_explainer",
+        "to": "qa_gate",
+        "kind": "verify"
+      },
+      {
+        "id": "f11",
+        "from": "eng_sci",
+        "to": "qa_gate",
+        "kind": "verify"
+      },
+      {
+        "id": "f12",
+        "from": "eng_plots",
+        "to": "qa_gate",
+        "kind": "verify"
+      },
+      {
+        "id": "f13",
+        "from": "eng_sys_deck",
+        "to": "qa_gate",
+        "kind": "verify"
+      },
+      {
+        "id": "f14",
+        "from": "qa_gate",
+        "to": "deliverables",
+        "kind": "export"
+      }
+    ]
+  }
+}

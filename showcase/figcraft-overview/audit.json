@@ -1,0 +1,211 @@
+{
+  "schema": "figcraft/RenderAudit@2",
+  "figure_kind": "architecture",
+  "revision": "r2",
+  "image_file": "preview.png",
+  "image_sha256": "15a1f46d4e9c193a32ec4ed145e4e969156bbb29117d686bb873b0df6cd4eb69",
+  "spec_file": "spec.json",
+  "spec_sha256": "35f5a60e8af3d81f62e6acb20ac1dbd1227a1c4e2f0943206e3316acad587014",
+  "visual_inspector": "Antigravity (pixel-verified via read_file)",
+  "topology_four_questions": {
+    "q1_port_to_port_arrows": {
+      "status": "pass",
+      "evidence": "Observed orthogonal bus arrows cleanly joining Column 1 input cards into Column 2 router, fanning out into all 4 engine cards in Column 3, converging into the Column 4 Verification Gate, and exiting downward to Final Deliverables with zero crossing over labels."
+    },
+    "q2_complete_information_flow": {
+      "status": "pass",
+      "evidence": "All 5 input types route through the single skills/figcraft/SKILL.md entry into the 4 specialized engines (sharing the bottom vector core strip), pass through Linter + RenderAudit v2 + Visual QA, and terminate at editable SVG/PDF/PNG/PPTX deliverables."
+    },
+    "q3_legibility_and_zero_collision": {
+      "status": "pass",
+      "evidence": "After fixing Column 3 subtitle width and bottom shared-core bar spacing in r2, every headline, badge, glyph (heatmap, 3D TCN cube, ROC curve, 16:9 deck preview), and footer sits inside its container with min_pt=6.09 at 180 mm and zero text overlap."
+    },
+    "q4_three_second_readability": {
+      "status": "pass",
+      "evidence": "Four distinct color-coded vertical bands (01 Materials, 02 Unified Skill, 03 Specialized Engines, 04 QA Gate & Export) establish an immediate left-to-right story from raw research inputs to verified publication deliverables."
+    }
+  },
+  "nodes": [
+    {
+      "id": "in_paper",
+      "status": "pass",
+      "evidence": "Top card in Column 1 displays Paper / arXiv input with crisp subtitle and blue accent stripe."
+    },
+    {
+      "id": "in_data",
+      "status": "pass",
+      "evidence": "Second card in Column 1 displays Frozen CSV / JSON input cleanly aligned inside its white box."
+    },
+    {
+      "id": "in_code",
+      "status": "pass",
+      "evidence": "Third card in Column 1 displays Project Codebase input with clear text and padding."
+    },
+    {
+      "id": "in_slides",
+      "status": "pass",
+      "evidence": "Fourth card in Column 1 displays Talk / Defense Slides input with legible caption."
+    },
+    {
+      "id": "in_import",
+      "status": "pass",
+      "evidence": "Fifth card in Column 1 displays Bitmap / Mermaid / draw.io input cleanly framed."
+    },
+    {
+      "id": "router_skill",
+      "status": "pass",
+      "evidence": "Column 2 central router card highlights skills/figcraft/SKILL.md, 1 unified entry, 65 chart types, and progressive reference loading with zero text clipping."
+    },
+    {
+      "id": "eng_explainer",
+      "status": "pass",
+      "evidence": "Top card in Column 3 displays Editorial Explainer & Sketchnote paired with a pure-vector attention heatmap micro-visual on the right."
+    },
+    {
+      "id": "eng_sci",
+      "status": "pass",
+      "evidence": "Second card in Column 3 displays SCI Morandi Architecture with clean layout subtitle and non-overlapping 3D TCN cube micro-visual."
+    },
+    {
+      "id": "eng_plots",
+      "status": "pass",
+      "evidence": "Third card in Column 3 displays 20 Publication Data Plots with crisp multi-curve ROC micro-visual and palette subtitle."
+    },
+    {
+      "id": "eng_sys_deck",
+      "status": "pass",
+      "evidence": "Fourth card in Column 3 displays 5-Skin System Arch & 16:9 Deck with clean mini-slide preview glyph."
+    },
+    {
+      "id": "shared_core",
+      "status": "pass",
+      "evidence": "Amber shared-core footer bar at bottom of Column 3 lists 36 pure-vector glyphs, math_line(), and print-width scaling cleanly inside its border."
+    },
+    {
+      "id": "qa_gate",
+      "status": "pass",
+      "evidence": "Upper card in Column 4 details SVG001-SVG012 static linter, port-aware RenderAudit v2 SHA-256 binding, and read_file visual QA checks."
+    },
+    {
+      "id": "deliverables",
+      "status": "pass",
+      "evidence": "Lower card in Column 4 lists Editable SVG, 180 mm Pure-Vector PDF, 600 dpi PNG, and 16:9 PPTX/PDF deliverables with crisp badges."
+    }
+  ],
+  "edges": [
+    {
+      "id": "f01",
+      "from": "in_paper",
+      "to": "router_skill",
+      "kind": "input",
+      "status": "pass",
+      "evidence": "Horizontal feeder from Paper / arXiv card cleanly enters vertical collector bus into router_skill."
+    },
+    {
+      "id": "f02",
+      "from": "in_data",
+      "to": "router_skill",
+      "kind": "input",
+      "status": "pass",
+      "evidence": "Horizontal feeder from Frozen CSV / JSON card joins collector bus cleanly into router_skill."
+    },
+    {
+      "id": "f03",
+      "from": "in_code",
+      "to": "router_skill",
+      "kind": "input",
+      "status": "pass",
+      "evidence": "Center feeder from Project Codebase card routes directly across bus into router_skill."
+    },
+    {
+      "id": "f04",
+      "from": "in_slides",
+      "to": "router_skill",
+      "kind": "input",
+      "status": "pass",
+      "evidence": "Horizontal feeder from Talk / Defense card joins collector bus upward into router_skill."
+    },
+    {
+      "id": "f05",
+      "from": "in_import",
+      "to": "router_skill",
+      "kind": "input",
+      "status": "pass",
+      "evidence": "Bottom feeder from Bitmap / Mermaid card joins collector bus into router_skill without overlap."
+    },
+    {
+      "id": "f06",
+      "from": "router_skill",
+      "to": "eng_explainer",
+      "kind": "route",
+      "status": "pass",
+      "evidence": "Distribution bus branches cleanly from router_skill right port into eng_explainer left edge."
+    },
+    {
+      "id": "f07",
+      "from": "router_skill",
+      "to": "eng_sci",
+      "kind": "route",
+      "status": "pass",
+      "evidence": "Distribution bus branches cleanly from router_skill right port into eng_sci left edge."
+    },
+    {
+      "id": "f08",
+      "from": "router_skill",
+      "to": "eng_plots",
+      "kind": "route",
+      "status": "pass",
+      "evidence": "Distribution bus branches cleanly from router_skill right port into eng_plots left edge."
+    },
+    {
+      "id": "f09",
+      "from": "router_skill",
+      "to": "eng_sys_deck",
+      "kind": "route",
+      "status": "pass",
+      "evidence": "Distribution bus branches cleanly from router_skill right port into eng_sys_deck left edge."
+    },
+    {
+      "id": "f10",
+      "from": "eng_explainer",
+      "to": "qa_gate",
+      "kind": "verify",
+      "status": "pass",
+      "evidence": "Right exit from eng_explainer joins convergence bus into qa_gate left port."
+    },
+    {
+      "id": "f11",
+      "from": "eng_sci",
+      "to": "qa_gate",
+      "kind": "verify",
+      "status": "pass",
+      "evidence": "Right exit from eng_sci joins convergence bus into qa_gate left port."
+    },
+    {
+      "id": "f12",
+      "from": "eng_plots",
+      "to": "qa_gate",
+      "kind": "verify",
+      "status": "pass",
+      "evidence": "Right exit from eng_plots joins convergence bus into qa_gate left port."
+    },
+    {
+      "id": "f13",
+      "from": "eng_sys_deck",
+      "to": "qa_gate",
+      "kind": "verify",
+      "status": "pass",
+      "evidence": "Right exit from eng_sys_deck joins convergence bus into qa_gate left port."
+    },
+    {
+      "id": "f14",
+      "from": "qa_gate",
+      "to": "deliverables",
+      "kind": "export",
+      "status": "pass",
+      "evidence": "Vertical downward arrow connects qa_gate bottom port cleanly to deliverables top port."
+    }
+  ],
+  "verdict": "PASS",
+  "defects": []
+}

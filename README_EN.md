@@ -9,6 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Skill](https://img.shields.io/badge/skill-1%20unified%20entry-2B4C6F)](skills/figcraft/SKILL.md)
 [![Chart Types](https://img.shields.io/badge/chart%20types-65-4D7C64)](skills/figcraft/references/chart-catalog.md)
+[![Showcases](https://img.shields.io/badge/showcases-8%20reproducible-8B5E3C)](#reproducible-showcases)
 [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-387BCD)](https://linux.do/)
 
 </div>
@@ -26,11 +27,11 @@ FigCraft packages the full scientific figure workflow into **one self-contained 
 </p>
 
 <p align="center">
-  <img src="showcase/sci-risk-pipeline/preview.png" alt="FigCraft 2.1 SCI Method Architecture Showcase" width="100%">
+  <img src="showcase/3dgs-slam-pipeline/preview.png" alt="FigCraft 2.1 SCI 3DGS-SLAM RGB-D Method Architecture Showcase" width="100%">
 </p>
 
 <p align="center">
-  <sub><b>Hero 02: SCI Method Architecture (bookend-12 Morandi Pure Vector)</b> · <a href="showcase/sci-risk-pipeline/figure.svg">Editable SVG</a> · <a href="showcase/sci-risk-pipeline/figure.pdf">Vector PDF</a> · <a href="showcase/sci-risk-pipeline/generate.py">Source</a> · <a href="showcase/sci-risk-pipeline/audit.json">Audit Ledger</a></sub>
+  <sub><b>Hero 02: SCI CV & 3D Robotics Method Architecture (3DGS-SLAM RGB-D Morandi Pure Vector · 180 mm PDF)</b> · <a href="showcase/3dgs-slam-pipeline/figure.svg">Editable SVG</a> · <a href="showcase/3dgs-slam-pipeline/figure.pdf">Vector PDF</a> · <a href="showcase/3dgs-slam-pipeline/generate.py">Source</a> · <a href="showcase/3dgs-slam-pipeline/audit.json">Audit Ledger</a></sub>
 </p>
 
 ---
@@ -54,15 +55,23 @@ Keep editable SVG and verify every arrow and math symbol.
 ```
 
 ```text
-Plot a 4-panel ROC, Precision-Recall, Calibration, and Confusion Matrix figure from
-this frozen CSV using the Morandi palette, exported at 180 mm and 600 dpi.
+Plot a 4-panel Ablation Violin, Forest 95% CI, Bland-Altman, and OLS Regression figure
+from this frozen CSV, exporting both color and print-safe grayscale versions at 180 mm / 600 dpi.
 ```
 
-Prefer zero setup? Copy [prompts/quick-start-en.md](prompts/quick-start-en.md) straight into any chat.
+Prefer zero setup? Copy [prompts/quick-start-en.md](prompts/quick-start-en.md) or [prompts/visual-explainer.md](prompts/visual-explainer.md) straight into any chat.
 
 ---
 
-## Capabilities by Input
+## Architecture Overview & Capabilities by Input
+
+<p align="center">
+  <img src="showcase/figcraft-overview/preview.png" alt="FigCraft 2.1 Unified Architecture and Verification Workflow" width="100%">
+</p>
+
+<p align="center">
+  <sub><b>FigCraft 2.1 End-to-End Architecture (drawn natively by FigCraft's pure-vector engine)</b> · <a href="showcase/figcraft-overview/figure.svg">Editable SVG</a> · <a href="showcase/figcraft-overview/figure.pdf">Vector PDF</a> · <a href="showcase/figcraft-overview/generate.py">Source</a> · <a href="showcase/figcraft-overview/audit.json">Audit Ledger</a></sub>
+</p>
 
 | Input | Automatic Route | Deliverables |
 |---|---|---|
@@ -79,15 +88,38 @@ FigCraft also bundles **45 general layout type guides** plus **20 runnable Pytho
 
 ## Reproducible Showcases
 
-Every figure below is rendered directly from scripts inside this repo.
+All 8 showcase suites below are rendered directly from scripts inside this repository, each paired with source code, editable vectors, and a SHA-256-verified `audit.json` ledger.
 
-### Hero 03: Live-Computed Sketchnote Attention Walkthrough (Pure Vector)
+### Showcase 03: SCI Biomedical Time-Series Pipeline (`bookend-12` Morandi Pure Vector)
+
+<p align="center">
+  <img src="showcase/sci-risk-pipeline/preview.png" alt="FigCraft 2.1 SCI Biomedical Risk Pipeline Showcase" width="100%">
+</p>
+
+<p align="center">
+  <sub><a href="showcase/sci-risk-pipeline/figure.svg">Editable SVG</a> · <a href="showcase/sci-risk-pipeline/figure.pdf">Vector PDF</a> · <a href="showcase/sci-risk-pipeline/generate.py">Source</a> · <a href="showcase/sci-risk-pipeline/audit.json">Audit Ledger</a></sub>
+</p>
+
+### Showcase 04: Live-Computed Sketchnote Attention Walkthrough (Pure Vector)
 
 <p align="center">
   <img src="showcase/transformer-explainer/attention_sketchnote.png" alt="Live-computed pure-vector Sketchnote attention diagram" width="96%">
 </p>
 
-### Hero 04: 4-Panel Model Evaluation (180 mm · 600 dpi · Pure Vector)
+### Showcase 05: 4-Panel Ablation & Agreement Suite (Color + Print-Safe Grayscale)
+
+One deterministic synthetic benchmark spec rendered with `render.py` across both `nature` color and hatched `grayscale` palettes so distributions remain distinguishable in black-and-white print.
+
+<p align="center">
+  <img src="showcase/ablation-and-stats/preview.png" width="49%" alt="4-panel ablation and agreement suite in nature color palette">
+  <img src="showcase/ablation-and-stats/variant_grayscale.png" width="49%" alt="4-panel ablation and agreement suite in print-safe hatched grayscale">
+</p>
+
+<p align="center">
+  <sub><b>Left: nature color · Right: print-safe hatched grayscale</b> · <a href="showcase/ablation-and-stats/figure.svg">Editable SVG</a> · <a href="showcase/ablation-and-stats/figure.pdf">Vector PDF</a> · <a href="showcase/ablation-and-stats/generate.py">Source</a> · <a href="showcase/ablation-and-stats/audit.json">Audit Ledger</a></sub>
+</p>
+
+### Showcase 06: 4-Panel Model Evaluation (180 mm · 600 dpi · Pure Vector)
 
 All four panels compute directly from the same frozen benchmark predictions (`showcase/model-evaluation/data/predictions.json`), with pure-vector confusion matrix cells and colorbar (zero embedded raster `<image>` tags).
 
@@ -95,7 +127,19 @@ All four panels compute directly from the same frozen benchmark predictions (`sh
   <img src="showcase/model-evaluation/preview.png" alt="4-panel pure-vector model evaluation" width="94%">
 </p>
 
-### Hero 05: Multi-Agent Research Workspace (One Source, Five Skins)
+### Showcase 07: 16:9 Academic Research Slide Deck (`merge_deck.py`, 4/4 Pure-Vector PDF Pages)
+
+Demonstrates uniform `960 × 540 pt` aspect-preserving `contain` mounting of a journal-minimal cover slide alongside three real pure-vector FigCraft PDFs — zero stretching and zero raster blur.
+
+<p align="center">
+  <img src="showcase/slide-deck-preview/preview.png" alt="16:9 4-slide pure-vector academic research deck contact sheet" width="96%">
+</p>
+
+<p align="center">
+  <sub><a href="showcase/slide-deck-preview/demo-deck.pdf">Download 4-Page Pure-Vector PDF Deck</a> · <a href="showcase/slide-deck-preview/generate.py">Source</a> · <a href="showcase/slide-deck-preview/audit.json">Audit Ledger</a></sub>
+</p>
+
+### Showcase 08: Multi-Agent Research Workspace (One Source, Five Skins)
 
 Change `--style` without touching a single coordinate: `pastel` (default card style), `academic`, `morandi`, `web`, or verified high-contrast `tech`.
 
@@ -140,3 +184,4 @@ python tools/check_distribution.py
 
 - Linked with and grateful to the [LINUX DO](https://linux.do/) community.
 - Released under the [MIT License](LICENSE). Third-party MIT notices are listed in [NOTICE.md](NOTICE.md).
+- Showcase figures use public textbook formulations or clearly labeled synthetic demo fixtures for reproducibility; do not copy showcase data directly into personal submissions.

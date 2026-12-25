@@ -1,0 +1,44 @@
+{
+  "type": "multi-panel",
+  "palette": "nature",
+  "title_mode": "auto",
+  "synthetic": true,
+  "provenance": {
+    "source": "Deterministic synthetic showcase fixture (seed=20261226); not real experimental data",
+    "note": "Demonstrates Violin, Forest CI, Bland-Altman, and Regression templates across color and grayscale palettes."
+  },
+  "spec_sha256": "c8dc88cf188699ff8b0df03eb6e071bae7d443aee9af053b44a7a8af05197448",
+  "data_sha256": "c88a61fc05abc29258b994a167724c3f36087d99ba804866185b41e73a596aff",
+  "width_mm": 180.0,
+  "dpi": 600,
+  "grayscale": false,
+  "pure_vector": true,
+  "fonts_resolved": [
+    "Arial",
+    "Segoe UI",
+    "DejaVu Sans",
+    "Microsoft YaHei"
+  ],
+  "cjk_warnings": [],
+  "python": "3.14.6",
+  "matplotlib": "3.11.0",
+  "numpy": "2.4.6",
+  "files": [
+    "figure.svg",
+    "figure.pdf",
+    "preview.png",
+    "variant_grayscale.png"
+  ],
+  "text_outside_canvas": [],
+  "visual_review": "pending",
+  "method": "Declared data; see references/data-plotting.md",
+  "export": {
+    "png": {
+      "file": "preview.png",
+      "bytes": 419890,
+      "width_px": 1800,
+      "height_px": 1296
+    },
+    "grayscale_ok": true
+  }
+}

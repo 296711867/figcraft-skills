@@ -1,0 +1,92 @@
+{
+  "type": "sci-architecture",
+  "layout": "columns-3dgs",
+  "width_mm": 180.0,
+  "source": "Textbook 3D Gaussian Splatting RGB-D SLAM formulation (Kerbl et al. 2023; public SLAM paradigm)",
+  "topology": {
+    "components": [
+      {
+        "id": "A1",
+        "label": "RGB-D Keyframe Stream"
+      },
+      {
+        "id": "A2",
+        "label": "SE(3) Camera Tracking"
+      },
+      {
+        "id": "B1",
+        "label": "3D Gaussian Map Primitives"
+      },
+      {
+        "id": "B2",
+        "label": "Jacobian 2D Splat Projection"
+      },
+      {
+        "id": "C1",
+        "label": "16x16 Tile Depth Sorting"
+      },
+      {
+        "id": "C2",
+        "label": "Front-to-Back Alpha Blending"
+      },
+      {
+        "id": "D1",
+        "label": "Photometric & Depth Loss"
+      },
+      {
+        "id": "D2",
+        "label": "Adaptive Density Control"
+      }
+    ],
+    "connections": [
+      {
+        "id": "g01",
+        "from": "A1",
+        "to": "A2",
+        "kind": "intra"
+      },
+      {
+        "id": "g02",
+        "from": "A2",
+        "to": "B1",
+        "kind": "bridge"
+      },
+      {
+        "id": "g03",
+        "from": "B1",
+        "to": "B2",
+        "kind": "intra"
+      },
+      {
+        "id": "g04",
+        "from": "B2",
+        "to": "C1",
+        "kind": "bridge"
+      },
+      {
+        "id": "g05",
+        "from": "C1",
+        "to": "C2",
+        "kind": "intra"
+      },
+      {
+        "id": "g06",
+        "from": "C2",
+        "to": "D1",
+        "kind": "bridge"
+      },
+      {
+        "id": "g07",
+        "from": "D1",
+        "to": "D2",
+        "kind": "intra"
+      },
+      {
+        "id": "g08",
+        "from": "D2",
+        "to": "B1",
+        "kind": "feedback"
+      }
+    ]
+  }
+}

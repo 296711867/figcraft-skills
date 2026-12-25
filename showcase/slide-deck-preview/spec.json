@@ -1,0 +1,31 @@
+{
+  "type": "deck-preview",
+  "style_preset": "journal-minimal",
+  "fit": "contain",
+  "page_size_pt": [
+    960.0,
+    540.0
+  ],
+  "slides": [
+    {
+      "index": 1,
+      "role": "cover",
+      "title": "Attention Is All You Need Cover"
+    },
+    {
+      "index": 2,
+      "role": "method-overview",
+      "source": "showcase/transformer-explainer/figure.pdf"
+    },
+    {
+      "index": 3,
+      "role": "mechanism-detail",
+      "source": "showcase/transformer-explainer/attention_sketchnote.svg"
+    },
+    {
+      "index": 4,
+      "role": "evidence",
+      "source": "showcase/model-evaluation/figure.pdf"
+    }
+  ]
+}
